@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { Share2, UserCheck, UserPlus } from "lucide-react";
+import { Flag, Share2, UserCheck, UserPlus } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { PostThumb } from "@/components/PostThumb";
 import { PageHeader } from "@/components/PageHeader";
 import { Avatar } from "@/components/profile/ProfileSheets";
+import { ReportSheet } from "@/components/ReportSheet";
 import { ShareSheet } from "@/components/ShareSheet";
 import { useAuth } from "@/hooks/useAuth";
 import { useLibrary } from "@/hooks/useLibrary";
@@ -79,6 +81,7 @@ function Profile({ me }: { me: PublicProfileView }) {
   const stats = useQuery(statsQuery(me.id));
   const videos = useQuery(userVideosQuery(me.id));
   const [share, setShare] = useState(false);
+  const [report, setReport] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -147,6 +150,15 @@ function Profile({ me }: { me: PublicProfileView }) {
             Distribuie
           </button>
         </div>
+        {!isMine && (
+          <button
+            type="button"
+            onClick={() => (user ? setReport(true) : setNotice("Intră în cont din Profil ca să raportezi."))}
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"
+          >
+            <Flag className="size-3.5" /> Raportează
+          </button>
+        )}
       </div>
 
       <h2 className="mt-6 border-b border-border px-4 py-2.5 text-sm font-bold">Videoclipuri</h2>
@@ -158,28 +170,13 @@ function Profile({ me }: { me: PublicProfileView }) {
         <ul className="grid grid-cols-3 gap-0.5 pt-0.5">
           {items.map((c) => (
             <li key={c.id} className="relative">
-              <Link to="/video/$id" params={{ id: c.id }} aria-label={c.description || "Videoclip"}>
-                {c.poster ? (
-                  <img
-                    src={c.poster}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[9/16] w-full object-cover"
-                  />
-                ) : (
-                  <video
-                    src={c.src}
-                    preload="metadata"
-                    muted
-                    className="aspect-[9/16] w-full object-cover"
-                  />
-                )}
-              </Link>
+              <PostThumb c={c} />
             </li>
           ))}
         </ul>
       )}
+
+      {report && <ReportSheet targetType="profile" targetId={me.id} onClose={() => setReport(false)} onNotice={setNotice} />}
 
       {share && (
         <ShareSheet

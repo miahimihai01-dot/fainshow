@@ -17,6 +17,7 @@ import { Route as CreeazaRouteImport } from './routes/creeaza'
 import { Route as DeseneRouteImport } from './routes/desene'
 import { Route as DeseneAdultiRouteImport } from './routes/desene-adulti'
 import { Route as MesajeRouteImport } from './routes/mesaje'
+import { Route as MuzicaRouteImport } from './routes/muzica'
 import { Route as ProfilRouteImport } from './routes/profil'
 import { Route as FilmeIndexRouteImport } from './routes/filme.index'
 import { Route as FilmeIdRouteImport } from './routes/filme.$id'
@@ -64,6 +65,11 @@ const MesajeRoute = MesajeRouteImport.update({
   path: '/mesaje',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MuzicaRoute = MuzicaRouteImport.update({
+  id: '/muzica',
+  path: '/muzica',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfilRoute = ProfilRouteImport.update({
   id: '/profil',
   path: '/profil',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/desene': typeof DeseneRoute
   '/desene-adulti': typeof DeseneAdultiRoute
   '/mesaje': typeof MesajeRoute
+  '/muzica': typeof MuzicaRoute
   '/profil': typeof ProfilRoute
   '/filme/$id': typeof FilmeIdRoute
   '/manga/$id': typeof MangaIdRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/desene': typeof DeseneRoute
   '/desene-adulti': typeof DeseneAdultiRoute
   '/mesaje': typeof MesajeRoute
+  '/muzica': typeof MuzicaRoute
   '/profil': typeof ProfilRoute
   '/filme/$id': typeof FilmeIdRoute
   '/manga/$id': typeof MangaIdRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/desene': typeof DeseneRoute
   '/desene-adulti': typeof DeseneAdultiRoute
   '/mesaje': typeof MesajeRoute
+  '/muzica': typeof MuzicaRoute
   '/profil': typeof ProfilRoute
   '/filme/$id': typeof FilmeIdRoute
   '/manga/$id': typeof MangaIdRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/desene'
     | '/desene-adulti'
     | '/mesaje'
+    | '/muzica'
     | '/profil'
     | '/filme/$id'
     | '/manga/$id'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/desene'
     | '/desene-adulti'
     | '/mesaje'
+    | '/muzica'
     | '/profil'
     | '/filme/$id'
     | '/manga/$id'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/desene'
     | '/desene-adulti'
     | '/mesaje'
+    | '/muzica'
     | '/profil'
     | '/filme/$id'
     | '/manga/$id'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   DeseneRoute: typeof DeseneRoute
   DeseneAdultiRoute: typeof DeseneAdultiRoute
   MesajeRoute: typeof MesajeRoute
+  MuzicaRoute: typeof MuzicaRoute
   ProfilRoute: typeof ProfilRoute
   FilmeIdRoute: typeof FilmeIdRoute
   MangaIdRoute: typeof MangaIdRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MesajeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/muzica': {
+      id: '/muzica'
+      path: '/muzica'
+      fullPath: '/muzica'
+      preLoaderRoute: typeof MuzicaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profil': {
       id: '/profil'
       path: '/profil'
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeseneRoute: DeseneRoute,
   DeseneAdultiRoute: DeseneAdultiRoute,
   MesajeRoute: MesajeRoute,
+  MuzicaRoute: MuzicaRoute,
   ProfilRoute: ProfilRoute,
   FilmeIdRoute: FilmeIdRoute,
   MangaIdRoute: MangaIdRoute,

@@ -4,6 +4,7 @@ import { Bookmark, CalendarDays, Grid3x3, Heart, Settings, Share2, UserCog, User
 import { useEffect, useState } from "react";
 
 import { AuthPanel } from "@/components/chat/AuthPanel";
+import { PostThumb } from "@/components/PostThumb";
 import { PageHeader } from "@/components/PageHeader";
 import { EditProfileSheet, SettingsSheet, SwitchAccountSheet, Avatar } from "@/components/profile/ProfileSheets";
 import { ShareSheet } from "@/components/ShareSheet";
@@ -157,13 +158,7 @@ function MyProfile({ uid, createdAt }: { uid: string; createdAt: string }) {
         <ul className="grid grid-cols-3 gap-0.5 pt-0.5">
           {items.map((c) => (
             <li key={c.id} className="relative">
-              <Link to="/video/$id" params={{ id: c.id }} aria-label={c.description || "Videoclip"}>
-                {c.poster ? (
-                  <img src={c.poster} alt="" loading="lazy" decoding="async" className="aspect-[9/16] w-full object-cover" />
-                ) : (
-                  <video src={c.src} preload="metadata" muted className="aspect-[9/16] w-full object-cover" />
-                )}
-              </Link>
+              <PostThumb c={c} />
             </li>
           ))}
         </ul>

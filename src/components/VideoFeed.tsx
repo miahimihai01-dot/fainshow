@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Bookmark,
   Check,
+  Flag,
   Heart,
   MessageCircle,
   Music2,
@@ -16,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { CategorySearch, EmptyCategory } from "@/components/CategorySearch";
+import { ReportSheet } from "@/components/ReportSheet";
 import { ShareSheet } from "@/components/ShareSheet";
 import { TopTabs } from "@/components/TopTabs";
 import { useAuth } from "@/hooks/useAuth";
@@ -58,6 +61,7 @@ export function VideoFeed({ startId }: { startId?: string }) {
   const [muted, setMuted] = useState(false);
   const [commentsFor, setCommentsFor] = useState<string | null>(null);
   const [shareFor, setShareFor] = useState<Clip | null>(null);
+  const [reportFor, setReportFor] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const jumpedRef = useRef(false);
@@ -177,6 +181,7 @@ export function VideoFeed({ startId }: { startId?: string }) {
               onTogglePlay={togglePlay}
               onOpenComments={setCommentsFor}
               onShare={setShareFor}
+              onReport={() => (user ? setReportFor(clip.id) : needAccount())}
               onEnded={() => goNext(clip.id)}
             />
           ))
@@ -201,6 +206,10 @@ export function VideoFeed({ startId }: { startId?: string }) {
           onClose={() => setShareFor(null)}
           onNotice={setNotice}
         />
+      )}
+
+      {reportFor && (
+        <ReportSheet targetType="post" targetId={reportFor} onClose={() => setReportFor(null)} onNotice={setNotice} />
       )}
 
       {openClip && (
@@ -231,6 +240,7 @@ type SlideProps = {
   onTogglePlay: () => void;
   onOpenComments: (id: string) => void;
   onShare: (clip: Clip) => void;
+  onReport: () => void;
   onEnded: () => void;
 };
 
@@ -251,6 +261,7 @@ function VideoSlide({
   onTogglePlay,
   onOpenComments,
   onShare,
+  onReport,
   onEnded,
 }: SlideProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -320,22 +331,28 @@ function VideoSlide({
 
       {/* Right action column */}
       <div className="absolute bottom-6 right-2 z-10 flex flex-col items-center gap-5">
-        <ActionButton
-          label={following ? "Urmărești" : "Urmărește"}
-          onClick={onFollow}
-          pressed={following}
-        >
-          <span className="relative flex size-12 items-center justify-center rounded-full border-2 border-foreground bg-gradient-brand font-display text-xl text-primary-foreground">
-            {clip.username.charAt(0).toUpperCase()}
-            <span className="absolute -bottom-2 left-1/2 flex size-5 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              {following ? (
-                <Check className="size-3" strokeWidth={3} />
-              ) : (
-                <Plus className="size-3" strokeWidth={3} />
-              )}
-            </span>
+        <div className="flex flex-col items-center gap-1 text-xs font-bold text-foreground text-shadow-soft">
+          <span className="relative">
+            <Link
+              to="/$username"
+              params={{ username: `@${clip.username}` }}
+              aria-label={`Profilul lui @${clip.username}`}
+              className="flex size-12 items-center justify-center rounded-full border-2 border-foreground bg-gradient-brand font-display text-xl text-primary-foreground"
+            >
+              {clip.username.charAt(0).toUpperCase()}
+            </Link>
+            <button
+              type="button"
+              onClick={onFollow}
+              aria-label={following ? "Nu mai urmări" : "Urmărește"}
+              aria-pressed={following}
+              className="absolute -bottom-2 left-1/2 flex size-5 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground"
+            >
+              {following ? <Check className="size-3" strokeWidth={3} /> : <Plus className="size-3" strokeWidth={3} />}
+            </button>
           </span>
-        </ActionButton>
+          <span className="mt-1">{following ? "Urmărești" : "Urmărește"}</span>
+        </div>
 
         <ActionButton
           label={formatCount(likeCount)}
@@ -375,11 +392,15 @@ function VideoSlide({
         >
           <Share2 className="size-8 text-foreground" strokeWidth={2.5} />
         </ActionButton>
+
+        <ActionButton label="Raportează" onClick={onReport}>
+          <Flag className="size-6 text-foreground" />
+        </ActionButton>
       </div>
 
       {/* Bottom info */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] bg-fade-bottom px-4 pb-5 pr-20 pt-16 text-shadow-soft">
-        <p className="text-base font-bold">@{clip.username}</p>
+        <Link to="/$username" params={{ username: `@${clip.username}` }} className="pointer-events-auto text-base font-bold">@{clip.username}</Link>
         <p className="mt-1 text-sm leading-snug">{clip.description}</p>
         <p className="mt-2 flex items-center gap-1.5 text-sm">
           <Music2 className="size-4 shrink-0" />

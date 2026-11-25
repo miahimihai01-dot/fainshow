@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 
 import { supabase } from "@/integrations/supabase/client";
 import { clips as sampleClips, type Clip } from "@/lib/content";
+import type { PostKind } from "@/lib/posts";
 
 const SIGN_SECONDS = 60 * 60 * 24;
 
@@ -13,7 +14,7 @@ export const EMPTY_TAB_TEXT: Record<ProfileTab, string> = {
   aprecieri: "Nu ai apreciat niciun video încă.",
 };
 
-export type FeedClip = Clip & { ownerId?: string; uploaded?: boolean };
+export type FeedClip = Clip & { ownerId?: string; uploaded?: boolean; kind?: PostKind; title?: string };
 
 export type PublicProfile = {
   id: string;
@@ -80,6 +81,8 @@ type VideoRow = {
   poster_path: string | null;
   description: string;
   duration_sec: number;
+  kind: string;
+  title: string;
   profiles: { username: string } | null;
 };
 
@@ -92,9 +95,11 @@ async function toClips(rows: VideoRow[]): Promise<FeedClip[]> {
     id: r.id,
     ownerId: r.user_id,
     uploaded: true,
+    kind: r.kind as PostKind,
+    title: r.title,
     username: r.profiles?.username ?? "fainshow",
     description: r.description,
-    song: "Sunet original",
+    song: r.kind === "music" && r.title ? r.title : "Sunet original",
     likes: 0,
     comments: [],
     shares: 0,
@@ -105,7 +110,7 @@ async function toClips(rows: VideoRow[]): Promise<FeedClip[]> {
 }
 
 const VIDEO_SELECT =
-  "id, user_id, storage_path, poster_path, description, duration_sec, profiles(username)";
+  "id, user_id, storage_path, poster_path, description, duration_sec, kind, title, profiles(username)";
 
 /** Uploaded videos (newest first) followed by the sample clips. */
 export const feedQuery = () =>
@@ -116,10 +121,27 @@ export const feedQuery = () =>
       const { data, error } = await supabase
         .from("videos")
         .select(VIDEO_SELECT)
+        .in("kind", ["reel", "video"])
         .order("created_at", { ascending: false })
         .limit(30);
       if (error) throw error;
       return [...(await toClips((data ?? []) as VideoRow[])), ...sampleClips];
+    },
+  });
+
+/** Every posted song, newest first, for the separate Muzică page. */
+export const musicQuery = () =>
+  queryOptions({
+    queryKey: ["music"] as const,
+    queryFn: async (): Promise<FeedClip[]> => {
+      const { data, error } = await supabase
+        .from("videos")
+        .select(VIDEO_SELECT)
+        .eq("kind", "music")
+        .order("created_at", { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return toClips((data ?? []) as VideoRow[]);
     },
   });
 

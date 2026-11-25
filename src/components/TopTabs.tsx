@@ -7,6 +7,7 @@ const tabs = [
   { to: "/desene", label: "Desene" },
   { to: "/desene-adulti", label: "Desene adulți" },
   { to: "/manga", label: "Manga" },
+  { to: "/muzica", label: "Muzică" },
 ] as const;
 
 /** Separate top-menu categories; each page searches only its own content. */

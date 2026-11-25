@@ -1,17 +1,23 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Camera, Upload } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Film, Image as ImageIcon, Music2, Clapperboard, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { AuthPanel } from "@/components/chat/AuthPanel";
 import { PageHeader } from "@/components/PageHeader";
-import { MAX_SHORT_SECONDS, formatDuration, isShortDurationAllowed } from "@/lib/content";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { POST_KINDS, validatePost, type PostKind } from "@/lib/posts";
 
 export const Route = createFileRoute("/creeaza")({
   head: () => ({
     meta: [
       { title: "Creează — FainShow" },
-      { name: "description", content: "Filmează sau încarcă un videoclip scurt pe FainShow." },
+      { name: "description", content: "Postează Reels, videoclipuri, poze și muzică pe FainShow." },
       { property: "og:title", content: "Creează — FainShow" },
-      { property: "og:description", content: "Filmează sau încarcă un videoclip scurt pe FainShow." },
+      { property: "og:description", content: "Postează Reels, videoclipuri, poze și muzică pe FainShow." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,76 +25,166 @@ export const Route = createFileRoute("/creeaza")({
   component: CreatePage,
 });
 
-function CreatePage() {
-  const [preview, setPreview] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+const ICONS: Record<PostKind, typeof Film> = { reel: Clapperboard, video: Film, photo: ImageIcon, music: Music2 };
 
-  useEffect(() => {
-    return () => {
-      if (preview) URL.revokeObjectURL(preview);
-    };
-  }, [preview]);
-
-  // Read only the video's length (no full load) and reject anything over 3 minutes.
-  const onFile = (file: File | undefined) => {
-    if (!file) return;
+function readDuration(file: File, kind: PostKind): Promise<number> {
+  if (kind === "photo") return Promise.resolve(0);
+  return new Promise((resolve) => {
     const url = URL.createObjectURL(file);
-    const probe = document.createElement("video");
-    probe.preload = "metadata";
-    probe.onloadedmetadata = () => {
-      if (isShortDurationAllowed(probe.duration)) {
-        setError(null);
-        setPreview(url);
-      } else {
-        URL.revokeObjectURL(url);
-        setPreview(null);
-        setError(
-          `Videoclipul are ${formatDuration(probe.duration)} min. Un videoclip scurt poate avea maxim ${MAX_SHORT_SECONDS / 60} minute.`,
-        );
-      }
-    };
-    probe.onerror = () => {
+    const el = document.createElement(kind === "music" ? "audio" : "video");
+    el.preload = "metadata";
+    el.onloadedmetadata = () => {
       URL.revokeObjectURL(url);
-      setError("Nu am putut citi videoclipul. Încearcă alt fișier.");
+      resolve(Number.isFinite(el.duration) ? el.duration : 0);
     };
-    probe.src = url;
+    el.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(-1);
+    };
+    el.src = url;
+  });
+}
+
+function CreatePage() {
+  const { user, loading } = useAuth();
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const [kind, setKind] = useState<PostKind>("reel");
+  const [file, setFile] = useState<File | null>(null);
+  const [duration, setDuration] = useState(0);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => () => void (preview && URL.revokeObjectURL(preview)), [preview]);
+
+  const reset = () => {
+    setFile(null);
+    setPreview(null);
+    setError(null);
   };
+
+  async function onFile(f: File | undefined) {
+    if (!f) return;
+    reset();
+    const d = await readDuration(f, kind);
+    if (d < 0) return setError("Nu am putut citi fișierul. Încearcă altul.");
+    const msg = validatePost(kind, f, kind === "photo" ? undefined : d);
+    if (msg) return setError(msg);
+    setDuration(d);
+    setFile(f);
+    setPreview(URL.createObjectURL(f));
+  }
+
+  async function publish() {
+    if (!user || !file) return;
+    if (kind === "music" && !title.trim()) return setError("Scrie titlul melodiei.");
+    setBusy(true);
+    setError(null);
+    try {
+      const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+      const path = `${user.id}/${Date.now()}.${ext}`;
+      const up = await supabase.storage.from("videos").upload(path, file, { contentType: file.type });
+      if (up.error) throw up.error;
+      const ins = await supabase.from("videos").insert({
+        user_id: user.id,
+        storage_path: path,
+        kind,
+        title: title.trim().slice(0, 100),
+        description: description.trim().slice(0, 300),
+        duration_sec: Math.round(duration),
+      });
+      if (ins.error) throw ins.error;
+      await qc.invalidateQueries();
+      navigate({ to: kind === "music" ? "/muzica" : "/profil" });
+    } catch {
+      setError("Nu am putut publica. Verifică internetul și încearcă din nou.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const def = POST_KINDS.find((k) => k.id === kind)!;
 
   return (
     <div className="mx-auto min-h-screen max-w-md pb-nav">
       <PageHeader title="Creează" />
-      <div className="px-4 pt-6">
-        <h1 className="font-display text-4xl">Videoclip nou</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Filmează sau alege un videoclip vertical din telefon. Maxim 3 minute.</p>
-
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl bg-gradient-brand p-6 text-center font-bold text-primary-foreground shadow-glow">
-            <Camera className="size-8" />
-            Filmează
-            <input type="file" accept="video/*" capture="environment" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
-          </label>
-          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-border bg-card p-6 text-center font-bold">
-            <Upload className="size-8" />
-            Încarcă
-            <input type="file" accept="video/*" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
-          </label>
+      {loading ? null : !user ? (
+        <div className="pt-4">
+          <p className="px-6 text-center text-sm text-muted-foreground">Intră în cont ca să postezi.</p>
+          <AuthPanel next="/creeaza" />
         </div>
-
-        {error && (
-          <p role="alert" className="mt-4 rounded-xl border border-primary bg-accent p-3 text-sm font-semibold">
-            {error}
-          </p>
-        )}
-
-        {preview && (
-          <div className="mt-6">
-            <video src={preview} controls playsInline className="aspect-[9/16] w-full rounded-2xl bg-overlay object-cover" />
-            <p className="mt-3 rounded-xl bg-card p-3 text-center text-sm text-muted-foreground">
-              Previzualizare gata. Publicarea va fi disponibilă în curând.
-            </p>
+      ) : (
+        <div className="px-4 pt-6">
+          <h1 className="font-display text-4xl">Postare nouă</h1>
+          <div role="tablist" aria-label="Tip postare" className="mt-4 grid grid-cols-4 gap-2">
+            {POST_KINDS.map((k) => {
+              const Icon = ICONS[k.id];
+              const on = k.id === kind;
+              return (
+                <button
+                  key={k.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  onClick={() => {
+                    setKind(k.id);
+                    reset();
+                  }}
+                  className={`flex flex-col items-center gap-1 rounded-xl border p-3 text-xs font-bold ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
+                >
+                  <Icon className="size-6" />
+                  {k.label}
+                </button>
+              );
+            })}
           </div>
-        )}
-      </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {kind === "reel" ? "Video vertical, maxim 3 minute." : "Fișier de maxim 200 MB."}
+          </p>
+
+          <label className="mt-4 flex cursor-pointer flex-col items-center gap-2 rounded-2xl bg-gradient-brand p-6 text-center font-bold text-primary-foreground shadow-glow">
+            <Upload className="size-8" />
+            Alege {def.label.toLowerCase()}
+            <input key={kind} type="file" accept={def.accept} className="sr-only" aria-label={`Alege ${def.label}`} onChange={(e) => onFile(e.target.files?.[0])} />
+          </label>
+
+          {error && (
+            <p role="alert" className="mt-4 rounded-xl border border-primary bg-accent p-3 text-sm font-semibold">
+              {error}
+            </p>
+          )}
+
+          {preview && file && (
+            <div className="mt-6 space-y-3">
+              {kind === "photo" ? (
+                <img src={preview} alt="Previzualizare" className="w-full rounded-2xl object-cover" />
+              ) : kind === "music" ? (
+                <audio src={preview} controls className="w-full" />
+              ) : (
+                <video src={preview} controls playsInline className="aspect-[9/16] w-full rounded-2xl bg-overlay object-cover" />
+              )}
+              {kind === "music" && (
+                <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titlul melodiei" aria-label="Titlul melodiei" maxLength={100} />
+              )}
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                maxLength={300}
+                rows={3}
+                placeholder="Descriere"
+                aria-label="Descriere"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
+              />
+              <Button type="button" onClick={publish} disabled={busy} className="w-full">
+                {busy ? "Se publică..." : "Publică"}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

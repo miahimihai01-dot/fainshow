@@ -6,6 +6,8 @@ import { AuthPanel } from "@/components/chat/AuthPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { useLang } from "@/hooks/useLang";
+import { LANGUAGES, saveLang } from "@/lib/languages";
 import { forgetAccount, loadAccounts, type SavedAccount } from "@/lib/accounts";
 import type { PublicProfile } from "@/lib/library";
 
@@ -96,6 +98,7 @@ export function SettingsSheet({ me, onClose, onNotice }: { me: Me; onClose: () =
   const [pass2, setPass2] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const lang = useLang();
 
   async function uploadPhoto(file: File | undefined) {
     if (!file) return;
@@ -173,6 +176,31 @@ export function SettingsSheet({ me, onClose, onNotice }: { me: Me; onClose: () =
         <Input type="password" value={pass2} onChange={(e) => setPass2(e.target.value)} placeholder="Repetă parola" autoComplete="new-password" aria-label="Repetă parola" />
         <Button type="submit" variant="secondary" disabled={busy === "pass"} className="w-full">Schimbă parola</Button>
       </form>
+
+      <section className="mt-6">
+        <p className="text-sm font-semibold">Limba aplicației</p>
+        <ul className="mt-2 grid grid-cols-2 gap-2">
+          {LANGUAGES.map((l) => (
+            <li key={l.code}>
+              <button
+                type="button"
+                aria-pressed={lang === l.code}
+                onClick={() => {
+                  saveLang(l.code);
+                  onNotice(`Limba: ${l.label}`);
+                }}
+                className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-sm ${lang === l.code ? "border-primary bg-primary/10 font-bold" : "border-border"}`}
+              >
+                <span>
+                  {l.label}
+                  <span className="block text-xs text-muted-foreground">{l.native}</span>
+                </span>
+                {lang === l.code && <Check className="size-4 text-primary" />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
     </Sheet>
