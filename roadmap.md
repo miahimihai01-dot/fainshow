@@ -46,3 +46,12 @@
 - [ ] Link propriu video /video/<id>, pornește acel video
 - [ ] Meniu: Copiază link, WhatsApp, Instagram, TikTok, Facebook, Messenger, Telegram, Email (+ Mai multe la video)
 - [ ] „Link copiat!” și fără eroarea „Invalid URL”
+
+## Profil, postări, muzică și limbi
+
+- [ ] Poza unui utilizator deschide profilul lui
+- [ ] Buton Raportează la profiluri și postări, cu confirmare și fără raportări duplicate
+- [ ] Creează permite Reels, videoclipuri, poze și muzică
+- [ ] Muzică are pagină separată, căutare proprie și stare goală „Nimic aici încă.”
+- [ ] Setări include cele 14 limbi cerute și păstrează alegerea
+- [ ] Verificare completă: teste, navigare și fluxuri principale fără erori

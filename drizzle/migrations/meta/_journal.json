@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795631599545,
+      "tag": "0000_add_post_types_and_reports",
+      "breakpoints": true
+    }
+  ]
 }

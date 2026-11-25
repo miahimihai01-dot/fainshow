@@ -157,6 +157,44 @@ export type Database = {
         }
         Relationships: []
       }
+      reports: {
+        Row: {
+          created_at: string
+          details: string
+          id: string
+          reason: string
+          reporter_id: string
+          target_id: string
+          target_type: string
+        }
+        Insert: {
+          created_at?: string
+          details?: string
+          id?: string
+          reason: string
+          reporter_id: string
+          target_id: string
+          target_type: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          id?: string
+          reason?: string
+          reporter_id?: string
+          target_id?: string
+          target_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       video_likes: {
         Row: {
           created_at: string
@@ -215,8 +253,10 @@ export type Database = {
           description: string
           duration_sec: number
           id: string
+          kind: string
           poster_path: string | null
           storage_path: string
+          title: string
           user_id: string
         }
         Insert: {
@@ -224,8 +264,10 @@ export type Database = {
           description?: string
           duration_sec: number
           id?: string
+          kind?: string
           poster_path?: string | null
           storage_path: string
+          title?: string
           user_id: string
         }
         Update: {
@@ -233,8 +275,10 @@ export type Database = {
           description?: string
           duration_sec?: number
           id?: string
+          kind?: string
           poster_path?: string | null
           storage_path?: string
+          title?: string
           user_id?: string
         }
         Relationships: [
