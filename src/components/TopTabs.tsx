@@ -1,24 +1,25 @@
 import { Link } from "@tanstack/react-router";
 
 const tabs = [
-  { to: "/", label: "Scurte" },
+  { to: "/", label: "Reels" },
   { to: "/filme", label: "Filme" },
-  { to: "/animeuri", label: "Animeuri" },
+  { to: "/animeuri", label: "Anime" },
   { to: "/desene", label: "Desene" },
+  { to: "/desene-adulti", label: "Desene adulți" },
   { to: "/manga", label: "Manga" },
 ] as const;
 
-/** Top section menu: Scurte | Filme | Animeuri | Desene | Manga. */
+/** Separate top-menu categories; each page searches only its own content. */
 export function TopTabs({ overlay = false }: { overlay?: boolean }) {
   return (
     <nav aria-label="Secțiuni">
-      <ul className="flex items-center justify-between gap-1 px-2">
+      <ul className="flex items-center gap-1 overflow-x-auto px-2">
         {tabs.map(({ to, label }) => (
           <li key={to}>
             <Link
               to={to}
               activeOptions={{ exact: to === "/" }}
-              className={`relative block px-2 py-2 text-[15px] font-bold transition-colors ${
+              className={`relative block whitespace-nowrap px-2 py-2 text-[15px] font-bold transition-colors ${
                 overlay ? "text-foreground/70 text-shadow-soft" : "text-muted-foreground"
               }`}
               activeProps={{

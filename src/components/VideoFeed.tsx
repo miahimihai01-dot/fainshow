@@ -1,13 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, Check, Heart, MessageCircle, Music2, Play, Plus, Send, Share2, Volume2, VolumeX, X } from "lucide-react";
+import {
+  Bookmark,
+  Check,
+  Heart,
+  MessageCircle,
+  Music2,
+  Play,
+  Plus,
+  Send,
+  Share2,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 
+import { CategorySearch, EmptyCategory } from "@/components/CategorySearch";
 import { ShareSheet } from "@/components/ShareSheet";
 import { TopTabs } from "@/components/TopTabs";
 import { useAuth } from "@/hooks/useAuth";
 import { useLibrary } from "@/hooks/useLibrary";
 import { clips as sampleClips, formatCount, type Comment } from "@/lib/content";
 import { feedQuery, likeCountsQuery, videoUrl, type FeedClip } from "@/lib/library";
+import { searchCategory } from "@/lib/search";
 
 type Clip = FeedClip;
 
@@ -20,10 +35,19 @@ export function VideoFeed({ startId }: { startId?: string }) {
   const feed = useQuery({ ...feedQuery(), placeholderData: sampleClips });
   const baseClips = feed.data ?? sampleClips;
   const [extraComments, setExtraComments] = useState<Record<string, Comment[]>>({});
-  const clips = useMemo(
-    () => baseClips.map((c) => (extraComments[c.id] ? { ...c, comments: [...c.comments, ...extraComments[c.id]!] } : c)),
-    [baseClips, extraComments],
-  );
+  const [query, setQuery] = useState("");
+  const clips = useMemo(() => {
+    const withComments = baseClips.map((clip) =>
+      extraComments[clip.id]
+        ? { ...clip, comments: [...clip.comments, ...extraComments[clip.id]!] }
+        : clip,
+    );
+    return searchCategory(withComments, query, (clip) => [
+      clip.username,
+      clip.description,
+      clip.song,
+    ]);
+  }, [baseClips, extraComments, query]);
   const ids = useMemo(() => clips.map((c) => c.id), [clips]);
   const counts = useQuery(likeCountsQuery(ids));
   const { user } = useAuth();
@@ -38,6 +62,18 @@ export function VideoFeed({ startId }: { startId?: string }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const jumpedRef = useRef(false);
   const idsKey = ids.join(",");
+
+  // A category search always has one valid active Reel, or a clear empty state.
+  useEffect(() => {
+    if (clips.length === 0) {
+      if (activeId) setActiveId("");
+      return;
+    }
+    if (!clips.some((clip) => clip.id === activeId)) {
+      setActiveId(clips[0]!.id);
+      setPaused(false);
+    }
+  }, [clips, activeId]);
 
   // The slide that is mostly on screen becomes the active (playing) one.
   useEffect(() => {
@@ -88,11 +124,15 @@ export function VideoFeed({ startId }: { startId?: string }) {
   // When a video finishes, scroll to the next one (it then starts by itself).
   const goNext = useCallback((id: string) => {
     const root = scrollerRef.current;
-    const el = root?.querySelector(`[data-clip-id="${CSS.escape(id)}"]`)?.nextElementSibling as HTMLElement | null;
+    const el = root?.querySelector(`[data-clip-id="${CSS.escape(id)}"]`)
+      ?.nextElementSibling as HTMLElement | null;
     if (root && el) root.scrollTo({ top: el.offsetTop, behavior: "smooth" });
   }, []);
 
-  const needAccount = useCallback(() => setNotice("Intră în cont din Profil ca să folosești asta."), []);
+  const needAccount = useCallback(
+    () => setNotice("Intră în cont din Profil ca să folosești asta."),
+    [],
+  );
 
   const addComment = useCallback((id: string, text: string) => {
     setExtraComments((m) => ({ ...m, [id]: [...(m[id] ?? []), { user: "tu", text }] }));
@@ -104,42 +144,49 @@ export function VideoFeed({ startId }: { startId?: string }) {
     <div className="relative mx-auto h-feed max-w-md bg-overlay">
       <div className="absolute inset-x-0 top-0 z-20 bg-fade-top pb-4 pt-1">
         <TopTabs overlay />
+        <CategorySearch category="Reels" value={query} onChange={setQuery} overlay />
       </div>
 
       <div ref={scrollerRef} className="h-full snap-feed overflow-y-scroll">
-        {clips.map((clip) => (
-          <VideoSlide
-            key={clip.id}
-            clip={clip}
-            likeCount={clip.likes + (counts.data?.[clip.id] ?? 0)}
-            liked={lib.liked.has(clip.id)}
-            saved={lib.saved.has(clip.id)}
-            following={lib.followed.has(clip.username)}
-            onLike={() => (user ? lib.toggleLike(clip.id) : needAccount())}
-            onSave={() => {
-              if (!user) return needAccount();
-              const willSave = !lib.saved.has(clip.id);
-              lib.toggleSave(clip.id);
-              setNotice(willSave ? "Salvat în Favorite" : "Scos din Favorite");
-            }}
-            onFollow={() => (user ? lib.toggleFollow(clip.username) : needAccount())}
-            active={activeId === clip.id}
-            playing={activeId === clip.id && !paused}
-            muted={muted}
-            onToggleMute={() => setMuted((m) => !m)}
-            onAutoplayBlocked={onAutoplayBlocked}
-            onTogglePlay={togglePlay}
-            onOpenComments={setCommentsFor}
-            onShare={setShareFor}
-            onEnded={() => goNext(clip.id)}
-          />
-        ))}
+        {clips.length === 0 ? (
+          <div className="flex h-full items-center justify-center">
+            <EmptyCategory />
+          </div>
+        ) : (
+          clips.map((clip) => (
+            <VideoSlide
+              key={clip.id}
+              clip={clip}
+              likeCount={clip.likes + (counts.data?.[clip.id] ?? 0)}
+              liked={lib.liked.has(clip.id)}
+              saved={lib.saved.has(clip.id)}
+              following={lib.followed.has(clip.username)}
+              onLike={() => (user ? lib.toggleLike(clip.id) : needAccount())}
+              onSave={() => {
+                if (!user) return needAccount();
+                const willSave = !lib.saved.has(clip.id);
+                lib.toggleSave(clip.id);
+                setNotice(willSave ? "Salvat în Favorite" : "Scos din Favorite");
+              }}
+              onFollow={() => (user ? lib.toggleFollow(clip.username) : needAccount())}
+              active={activeId === clip.id}
+              playing={activeId === clip.id && !paused}
+              muted={muted}
+              onToggleMute={() => setMuted((m) => !m)}
+              onAutoplayBlocked={onAutoplayBlocked}
+              onTogglePlay={togglePlay}
+              onOpenComments={setCommentsFor}
+              onShare={setShareFor}
+              onEnded={() => goNext(clip.id)}
+            />
+          ))
+        )}
       </div>
 
       {notice && (
         <div
           role="status"
-          className="absolute left-1/2 top-16 z-[70] -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+          className="absolute left-1/2 top-32 z-[70] -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
         >
           {notice}
         </div>
@@ -253,7 +300,7 @@ function VideoSlide({
           type="button"
           onClick={onToggleMute}
           aria-label={muted ? "Pornește sunetul" : "Oprește sunetul"}
-          className="absolute left-3 top-14 z-10 flex items-center gap-1.5 rounded-full bg-overlay/50 px-3 py-1.5 text-xs font-semibold text-foreground"
+          className="absolute left-3 top-28 z-10 flex items-center gap-1.5 rounded-full bg-overlay/50 px-3 py-1.5 text-xs font-semibold text-foreground"
         >
           {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
           {muted ? "Atinge pentru sunet" : "Sunet pornit"}
@@ -281,7 +328,11 @@ function VideoSlide({
           <span className="relative flex size-12 items-center justify-center rounded-full border-2 border-foreground bg-gradient-brand font-display text-xl text-primary-foreground">
             {clip.username.charAt(0).toUpperCase()}
             <span className="absolute -bottom-2 left-1/2 flex size-5 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              {following ? <Check className="size-3" strokeWidth={3} /> : <Plus className="size-3" strokeWidth={3} />}
+              {following ? (
+                <Check className="size-3" strokeWidth={3} />
+              ) : (
+                <Plus className="size-3" strokeWidth={3} />
+              )}
             </span>
           </span>
         </ActionButton>
@@ -306,11 +357,22 @@ function VideoSlide({
           <MessageCircle className="size-9 fill-foreground text-foreground" />
         </ActionButton>
 
-        <ActionButton label={saved ? "Salvat" : "Salvează"} ariaLabel={saved ? "Scoate din Favorite" : "Salvează"} onClick={onSave} pressed={saved}>
-          <Bookmark className={`size-8 ${saved ? "fill-primary text-primary" : "fill-foreground text-foreground"}`} />
+        <ActionButton
+          label={saved ? "Salvat" : "Salvează"}
+          ariaLabel={saved ? "Scoate din Favorite" : "Salvează"}
+          onClick={onSave}
+          pressed={saved}
+        >
+          <Bookmark
+            className={`size-8 ${saved ? "fill-primary text-primary" : "fill-foreground text-foreground"}`}
+          />
         </ActionButton>
 
-        <ActionButton label={clip.shares ? formatCount(clip.shares) : "Distribuie"} ariaLabel="Distribuie" onClick={() => onShare(clip)}>
+        <ActionButton
+          label={clip.shares ? formatCount(clip.shares) : "Distribuie"}
+          ariaLabel="Distribuie"
+          onClick={() => onShare(clip)}
+        >
           <Share2 className="size-8 text-foreground" strokeWidth={2.5} />
         </ActionButton>
       </div>
@@ -368,12 +430,26 @@ function CommentsSheet({
 
   return (
     <div className="absolute inset-0 z-40 flex flex-col justify-end">
-      <button type="button" aria-label="Închide comentariile" onClick={onClose} className="flex-1 bg-overlay/50" />
-      <div role="dialog" aria-label="Comentarii" className="max-h-[65%] rounded-t-2xl bg-card animate-in slide-in-from-bottom duration-200">
+      <button
+        type="button"
+        aria-label="Închide comentariile"
+        onClick={onClose}
+        className="flex-1 bg-overlay/50"
+      />
+      <div
+        role="dialog"
+        aria-label="Comentarii"
+        className="max-h-[65%] rounded-t-2xl bg-card animate-in slide-in-from-bottom duration-200"
+      >
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <span className="w-6" />
           <h2 className="text-sm font-bold">{clip.comments.length} comentarii</h2>
-          <button type="button" aria-label="Închide" onClick={onClose} className="text-muted-foreground">
+          <button
+            type="button"
+            aria-label="Închide"
+            onClick={onClose}
+            className="text-muted-foreground"
+          >
             <X className="size-6" />
           </button>
         </div>

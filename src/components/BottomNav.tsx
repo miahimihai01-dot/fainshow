@@ -9,8 +9,8 @@ const items = [
   { to: "/profil", label: "Profil", icon: User },
 ] as const;
 
-/** Acasă stays highlighted on every top-menu section (Scurte, Filme, Animeuri, Desene, Manga). */
-const homeSections = ["/filme", "/animeuri", "/desene", "/manga"];
+/** Acasă stays highlighted on every separate content category. */
+const homeSections = ["/filme", "/animeuri", "/desene", "/desene-adulti", "/manga"];
 
 export function BottomNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });

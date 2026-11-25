@@ -7,6 +7,7 @@
 - [x] Temă întunecată neagră cu roșu, totul în română, ușoară pe telefon
 
 ## Secțiuni noi
+
 - [x] Meniu sus: Scurte | Filme | Animeuri | Desene | Manga
 - [x] Scurte: maxim 3 minute fiecare (verificat și la încărcare în Creează)
 - [x] Filme: poster, titlu, rating, descriere, buton Vezi
@@ -17,19 +18,30 @@
 - [ ] Înlocuiește exemplele cu conținutul propriu — începem cu Scurte (așteaptă videoclipurile, numele, descrierea, melodia de la utilizator)
 
 ## Mesaje (înlocuiește Magazinul)
+
 - [x] Scoate complet Magazinul (pagină, produse, imagini, meniu)
 - [x] Conturi (înregistrare / autentificare) ca să poată vorbi utilizatorii între ei
 - [x] Mesaje: listă conversații stânga, chat deschis dreapta (ca WhatsApp), în timp real
 - [x] Același design negru cu roșu
 
 ## Profil TikTok + mov
+
 - [ ] Culori Mov + Negru + Alb peste tot
 - [ ] Profil: poză, nume, bio, urmăritori/urmăriți/like-uri
 - [ ] Taburi: Videoclipurile mele / Favorite (Salvează) / Aprecieri (inimă), cu mesajele goale cerute
 - [ ] Buton Salvează pe video; inima și Salvează se păstrează în cont
 - [ ] Publicare reală din Creează
 
+## Categorii separate și căutare
+
+- [ ] Reels separat, cu căutare doar în videoclipuri
+- [ ] Filme, Anime, Desene și Manga au fiecare căutarea și rezultatele lor
+- [ ] Desene pentru adulți mutat pe pagină separată de Desene pentru copii
+- [ ] Căutarea generală nu mai amestecă categoriile
+- [ ] Orice categorie fără rezultate afișează „Nimic aici încă.”
+
 ## Distribuire
+
 - [ ] Link propriu profil /@utilizator, deschide profilul
 - [ ] Link propriu video /video/<id>, pornește acel video
 - [ ] Meniu: Copiază link, WhatsApp, Instagram, TikTok, Facebook, Messenger, Telegram, Email (+ Mai multe la video)

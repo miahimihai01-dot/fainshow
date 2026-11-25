@@ -5,10 +5,16 @@ import { VideoFeed } from "@/components/VideoFeed";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FainShow — Videoclipuri scurte" },
-      { name: "description", content: "Dă swipe prin videoclipuri scurte verticale pe FainShow. Rapid și ușor pe telefon." },
-      { property: "og:title", content: "FainShow — Videoclipuri scurte" },
-      { property: "og:description", content: "Dă swipe prin videoclipuri scurte verticale pe FainShow." },
+      { title: "Reels — FainShow" },
+      {
+        name: "description",
+        content: "Caută și dă swipe doar prin Reels, videoclipuri scurte verticale pe FainShow.",
+      },
+      { property: "og:title", content: "Reels — FainShow" },
+      {
+        property: "og:description",
+        content: "Caută și dă swipe doar prin Reels, videoclipuri scurte verticale pe FainShow.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

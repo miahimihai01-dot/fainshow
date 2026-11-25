@@ -14,6 +14,7 @@ import { Route as AnimeuriRouteImport } from './routes/animeuri'
 import { Route as CautareRouteImport } from './routes/cautare'
 import { Route as CreeazaRouteImport } from './routes/creeaza'
 import { Route as DeseneRouteImport } from './routes/desene'
+import { Route as DeseneAdultiRouteImport } from './routes/desene-adulti'
 import { Route as MesajeRouteImport } from './routes/mesaje'
 import { Route as ProfilRouteImport } from './routes/profil'
 import { Route as FilmeIndexRouteImport } from './routes/filme.index'
@@ -45,6 +46,11 @@ const CreeazaRoute = CreeazaRouteImport.update({
 const DeseneRoute = DeseneRouteImport.update({
   id: '/desene',
   path: '/desene',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeseneAdultiRoute = DeseneAdultiRouteImport.update({
+  id: '/desene-adulti',
+  path: '/desene-adulti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MesajeRoute = MesajeRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/cautare': typeof CautareRoute
   '/creeaza': typeof CreeazaRoute
   '/desene': typeof DeseneRoute
+  '/desene-adulti': typeof DeseneAdultiRoute
   '/mesaje': typeof MesajeRoute
   '/profil': typeof ProfilRoute
   '/filme/$id': typeof FilmeIdRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/cautare': typeof CautareRoute
   '/creeaza': typeof CreeazaRoute
   '/desene': typeof DeseneRoute
+  '/desene-adulti': typeof DeseneAdultiRoute
   '/mesaje': typeof MesajeRoute
   '/profil': typeof ProfilRoute
   '/filme/$id': typeof FilmeIdRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/cautare': typeof CautareRoute
   '/creeaza': typeof CreeazaRoute
   '/desene': typeof DeseneRoute
+  '/desene-adulti': typeof DeseneAdultiRoute
   '/mesaje': typeof MesajeRoute
   '/profil': typeof ProfilRoute
   '/filme/$id': typeof FilmeIdRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/cautare'
     | '/creeaza'
     | '/desene'
+    | '/desene-adulti'
     | '/mesaje'
     | '/profil'
     | '/filme/$id'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/cautare'
     | '/creeaza'
     | '/desene'
+    | '/desene-adulti'
     | '/mesaje'
     | '/profil'
     | '/filme/$id'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/cautare'
     | '/creeaza'
     | '/desene'
+    | '/desene-adulti'
     | '/mesaje'
     | '/profil'
     | '/filme/$id'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   CautareRoute: typeof CautareRoute
   CreeazaRoute: typeof CreeazaRoute
   DeseneRoute: typeof DeseneRoute
+  DeseneAdultiRoute: typeof DeseneAdultiRoute
   MesajeRoute: typeof MesajeRoute
   ProfilRoute: typeof ProfilRoute
   FilmeIdRoute: typeof FilmeIdRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/desene'
       fullPath: '/desene'
       preLoaderRoute: typeof DeseneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desene-adulti': {
+      id: '/desene-adulti'
+      path: '/desene-adulti'
+      fullPath: '/desene-adulti'
+      preLoaderRoute: typeof DeseneAdultiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mesaje': {
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   CautareRoute: CautareRoute,
   CreeazaRoute: CreeazaRoute,
   DeseneRoute: DeseneRoute,
+  DeseneAdultiRoute: DeseneAdultiRoute,
   MesajeRoute: MesajeRoute,
   ProfilRoute: ProfilRoute,
   FilmeIdRoute: FilmeIdRoute,
