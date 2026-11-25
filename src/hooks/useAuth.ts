@@ -17,6 +17,7 @@ export function useAuth() {
     });
     supabase.auth.getSession().then(({ data: { session: s } }) => {
       setSession(s);
+      rememberSession(s);
       setLoading(false);
     });
     return () => data.subscription.unsubscribe();

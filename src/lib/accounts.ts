@@ -52,7 +52,7 @@ function store(list: SavedAccount[]) {
 /** Remembers the current session so the user can switch back to it later. */
 export function rememberSession(s: Session | null) {
   if (typeof window === "undefined" || !s) return;
-  const meta = s.user.user_metadata as Record<string, unknown>;
+  const meta = (s.user.user_metadata ?? {}) as Record<string, unknown>;
   const label = String(meta["username"] ?? meta["display_name"] ?? meta["full_name"] ?? "");
   store(
     upsertAccount(loadAccounts(), {
