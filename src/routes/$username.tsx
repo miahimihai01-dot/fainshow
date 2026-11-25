@@ -168,7 +168,12 @@ function Profile({ me }: { me: PublicProfileView }) {
                     className="aspect-[9/16] w-full object-cover"
                   />
                 ) : (
-                  <video src={c.src} preload="metadata" muted className="aspect-[9/16] w-full object-cover" />
+                  <video
+                    src={c.src}
+                    preload="metadata"
+                    muted
+                    className="aspect-[9/16] w-full object-cover"
+                  />
                 )}
               </Link>
             </li>

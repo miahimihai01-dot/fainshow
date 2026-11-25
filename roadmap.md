@@ -42,7 +42,7 @@
 
 ## Distribuire
 
-- [ ] Link propriu profil /@utilizator, deschide profilul
+- [x] Link propriu profil /@utilizator, deschide profilul
 - [ ] Link propriu video /video/<id>, pornește acel video
 - [ ] Meniu: Copiază link, WhatsApp, Instagram, TikTok, Facebook, Messenger, Telegram, Email (+ Mai multe la video)
 - [ ] „Link copiat!” și fără eroarea „Invalid URL”

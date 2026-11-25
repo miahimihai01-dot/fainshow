@@ -56,7 +56,10 @@ export function clipsForIds(ids: string[], known: FeedClip[]): FeedClip[] {
   return ids.map((id) => byId.get(id)).filter((c): c is FeedClip => !!c);
 }
 
-async function signMany(bucket: "videos" | "avatars", paths: string[]): Promise<Map<string, string>> {
+async function signMany(
+  bucket: "videos" | "avatars",
+  paths: string[],
+): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   const unique = [...new Set(paths.filter(Boolean))];
   if (unique.length === 0) return out;
@@ -81,7 +84,10 @@ type VideoRow = {
 };
 
 async function toClips(rows: VideoRow[]): Promise<FeedClip[]> {
-  const urls = await signMany("videos", rows.flatMap((r) => [r.storage_path, r.poster_path ?? ""]));
+  const urls = await signMany(
+    "videos",
+    rows.flatMap((r) => [r.storage_path, r.poster_path ?? ""]),
+  );
   return rows.map((r) => ({
     id: r.id,
     ownerId: r.user_id,
@@ -98,7 +104,8 @@ async function toClips(rows: VideoRow[]): Promise<FeedClip[]> {
   }));
 }
 
-const VIDEO_SELECT = "id, user_id, storage_path, poster_path, description, duration_sec, profiles(username)";
+const VIDEO_SELECT =
+  "id, user_id, storage_path, poster_path, description, duration_sec, profiles(username)";
 
 /** Uploaded videos (newest first) followed by the sample clips. */
 export const feedQuery = () =>
@@ -140,7 +147,10 @@ export const videosByIdsQuery = (ids: string[]) =>
       const uploadedIds = ids.filter((id) => UUID.test(id));
       let uploaded: FeedClip[] = [];
       if (uploadedIds.length) {
-        const { data, error } = await supabase.from("videos").select(VIDEO_SELECT).in("id", uploadedIds);
+        const { data, error } = await supabase
+          .from("videos")
+          .select(VIDEO_SELECT)
+          .in("id", uploadedIds);
         if (error) throw error;
         uploaded = await toClips((data ?? []) as VideoRow[]);
       }
@@ -179,7 +189,10 @@ export const myFollowsQuery = (uid: string) =>
   queryOptions({
     queryKey: libKeys.mine(uid, "follows"),
     queryFn: async (): Promise<string[]> => {
-      const { data, error } = await supabase.from("follows").select("target_username").eq("follower_id", uid);
+      const { data, error } = await supabase
+        .from("follows")
+        .select("target_username")
+        .eq("follower_id", uid);
       if (error) throw error;
       return (data ?? []).map((r) => r.target_username);
     },
@@ -188,15 +201,23 @@ export const myFollowsQuery = (uid: string) =>
 export async function setMark(uid: string, kind: "likes" | "saves", videoId: string, on: boolean) {
   const table = kind === "likes" ? "video_likes" : "video_saves";
   const { error } = on
-    ? await supabase.from(table).upsert({ user_id: uid, video_id: videoId }, { ignoreDuplicates: true })
+    ? await supabase
+        .from(table)
+        .upsert({ user_id: uid, video_id: videoId }, { ignoreDuplicates: true })
     : await supabase.from(table).delete().eq("user_id", uid).eq("video_id", videoId);
   if (error) throw error;
 }
 
 export async function setFollow(uid: string, username: string, on: boolean) {
   const { error } = on
-    ? await supabase.from("follows").upsert({ follower_id: uid, target_username: username }, { ignoreDuplicates: true })
-    : await supabase.from("follows").delete().eq("follower_id", uid).eq("target_username", username);
+    ? await supabase
+        .from("follows")
+        .upsert({ follower_id: uid, target_username: username }, { ignoreDuplicates: true })
+    : await supabase
+        .from("follows")
+        .delete()
+        .eq("follower_id", uid)
+        .eq("target_username", username);
   if (error) throw error;
 }
 
@@ -240,6 +261,10 @@ export const statsQuery = (id: string) =>
       const { data, error } = await supabase.rpc("profile_stats", { _user: id });
       if (error) throw error;
       const r = data?.[0];
-      return { followers: Number(r?.followers ?? 0), following: Number(r?.following ?? 0), likes: Number(r?.likes ?? 0) };
+      return {
+        followers: Number(r?.followers ?? 0),
+        following: Number(r?.following ?? 0),
+        likes: Number(r?.likes ?? 0),
+      };
     },
   });
