@@ -1,0 +1,2 @@
+ALTER TABLE public.videos DROP CONSTRAINT videos_duration_sec_check;
+ALTER TABLE public.videos ADD CONSTRAINT videos_duration_sec_check CHECK (duration_sec >= 0 AND (kind <> 'reel' OR (duration_sec > 0 AND duration_sec <= 180)));

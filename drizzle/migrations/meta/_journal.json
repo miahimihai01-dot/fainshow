@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795634055997,
+      "tag": "0000_relax_post_duration",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795634091179,
+      "tag": "0001_restore_profile_trigger_again",
+      "breakpoints": true
+    }
+  ]
 }

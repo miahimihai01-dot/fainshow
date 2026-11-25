@@ -30,7 +30,7 @@
 - [ ] Profil: poză, nume, bio, urmăritori/urmăriți/like-uri
 - [ ] Taburi: Videoclipurile mele / Favorite (Salvează) / Aprecieri (inimă), cu mesajele goale cerute
 - [ ] Buton Salvează pe video; inima și Salvează se păstrează în cont
-- [ ] Publicare reală din Creează
+- [x] Publicare reală din Creează
 
 ## Categorii separate și căutare
 
@@ -49,9 +49,9 @@
 
 ## Profil, postări, muzică și limbi
 
-- [ ] Poza unui utilizator deschide profilul lui
-- [ ] Buton Raportează la profiluri și postări, cu confirmare și fără raportări duplicate
-- [ ] Creează permite Reels, videoclipuri, poze și muzică
-- [ ] Muzică are pagină separată, căutare proprie și stare goală „Nimic aici încă.”
-- [ ] Setări include cele 14 limbi cerute și păstrează alegerea
-- [ ] Verificare completă: teste, navigare și fluxuri principale fără erori
+- [x] Poza unui utilizator deschide profilul lui
+- [x] Buton Raportează la profiluri și postări, cu confirmare și fără raportări duplicate
+- [x] Creează permite Reels, videoclipuri, poze și muzică
+- [x] Muzică are pagină separată, căutare proprie și stare goală „Nimic aici încă.”
+- [x] Setări include cele 14 limbi cerute și păstrează alegerea
+- [x] Verificare completă: teste, navigare și fluxuri principale fără erori
