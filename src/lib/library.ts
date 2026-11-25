@@ -23,6 +23,9 @@ export type PublicProfile = {
   avatar_url: string | null;
 };
 
+/** A profile with its picture already turned into a viewable link. */
+export type PublicProfileView = PublicProfile & { avatarSrc: string | null };
+
 export const libKeys = {
   feed: ["feed"] as const,
   likeCounts: (ids: string[]) => ["likeCounts", ids.join(",")] as const,
@@ -40,6 +43,11 @@ export function profileUrl(origin: string, username: string): string {
 }
 export function videoUrl(origin: string, id: string): string {
   return new URL(`/video/${encodeURIComponent(id)}`, origin).toString();
+}
+
+/** Only `@`-prefixed links are profiles; anything else stays a normal 404. */
+export function profileHandleFromSegment(segment: string): string | null {
+  return segment.startsWith("@") && segment.length > 1 ? segment.slice(1) : null;
 }
 
 /** Keeps only the ids of a tab, newest first, resolving them to clips we know about. */
@@ -192,7 +200,7 @@ export async function setFollow(uid: string, username: string, on: boolean) {
   if (error) throw error;
 }
 
-async function withAvatar(p: PublicProfile | null) {
+async function withAvatar(p: PublicProfile | null): Promise<PublicProfileView | null> {
   if (!p) return null;
   return { ...p, avatarSrc: await signAvatar(p.avatar_url) };
 }

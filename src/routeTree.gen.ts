@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UsernameRouteImport } from './routes/$username'
 import { Route as AnimeuriRouteImport } from './routes/animeuri'
 import { Route as CautareRouteImport } from './routes/cautare'
 import { Route as CreeazaRouteImport } from './routes/creeaza'
@@ -26,6 +27,11 @@ import { Route as VideoIdRouteImport } from './routes/video.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsernameRoute = UsernameRouteImport.update({
+  id: '/$username',
+  path: '/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnimeuriRoute = AnimeuriRouteImport.update({
@@ -91,6 +97,7 @@ const VideoIdRoute = VideoIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$username': typeof UsernameRoute
   '/animeuri': typeof AnimeuriRoute
   '/cautare': typeof CautareRoute
   '/creeaza': typeof CreeazaRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$username': typeof UsernameRoute
   '/animeuri': typeof AnimeuriRoute
   '/cautare': typeof CautareRoute
   '/creeaza': typeof CreeazaRoute
@@ -122,6 +130,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$username': typeof UsernameRoute
   '/animeuri': typeof AnimeuriRoute
   '/cautare': typeof CautareRoute
   '/creeaza': typeof CreeazaRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$username'
     | '/animeuri'
     | '/cautare'
     | '/creeaza'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$username'
     | '/animeuri'
     | '/cautare'
     | '/creeaza'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$username'
     | '/animeuri'
     | '/cautare'
     | '/creeaza'
@@ -185,6 +197,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  UsernameRoute: typeof UsernameRoute
   AnimeuriRoute: typeof AnimeuriRoute
   CautareRoute: typeof CautareRoute
   CreeazaRoute: typeof CreeazaRoute
@@ -206,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$username': {
+      id: '/$username'
+      path: '/$username'
+      fullPath: '/$username'
+      preLoaderRoute: typeof UsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/animeuri': {
@@ -297,6 +317,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  UsernameRoute: UsernameRoute,
   AnimeuriRoute: AnimeuriRoute,
   CautareRoute: CautareRoute,
   CreeazaRoute: CreeazaRoute,

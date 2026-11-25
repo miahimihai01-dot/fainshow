@@ -3,6 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { profileHandleFromSegment } from "@/lib/library";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -35,5 +36,20 @@ describe("FainShow top menu sections", () => {
   ])("matches %s", (path, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(routeId);
+  });
+});
+
+describe("Own profile link", () => {
+  it("opens the profile page for /@numeutilizator", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const match = router.matchRoutes("/@ana.filme").at(-1);
+    expect(match?.routeId).toBe("/$username");
+    expect(match?.params).toMatchObject({ username: "@ana.filme" });
+  });
+
+  it("keeps a link without @ a 404 instead of a profile", () => {
+    expect(profileHandleFromSegment("ana")).toBeNull();
+    expect(profileHandleFromSegment("@")).toBeNull();
+    expect(profileHandleFromSegment("@ana")).toBe("ana");
   });
 });
