@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AuthPanel } from "@/components/chat/AuthPanel";
 import { PostThumb } from "@/components/PostThumb";
 import { PageHeader } from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
 import { EditProfileSheet, SettingsSheet, SwitchAccountSheet, Avatar } from "@/components/profile/ProfileSheets";
 import { ShareSheet } from "@/components/ShareSheet";
 import { useAuth } from "@/hooks/useAuth";
@@ -130,6 +131,9 @@ function MyProfile({ uid, createdAt }: { uid: string; createdAt: string }) {
             </button>
           ))}
         </div>
+        <Button asChild variant="secondary" className="mt-2 w-full">
+          <Link to="/conturi-conectate"><Users className="size-4 text-primary" />Conturi Conectate</Link>
+        </Button>
       </div>
 
       <div role="tablist" aria-label="Videoclipuri" className="mt-6 grid grid-cols-3 border-b border-border">

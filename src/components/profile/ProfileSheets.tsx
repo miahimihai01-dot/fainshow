@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Camera, Check, LogOut, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -153,6 +154,9 @@ export function SettingsSheet({ me, onClose, onNotice }: { me: Me; onClose: () =
 
   return (
     <Sheet title="Setări" onClose={onClose}>
+      <Button asChild variant="secondary" className="mb-6 w-full">
+        <Link to="/conturi-conectate" onClick={onClose}>Conturi Conectate</Link>
+      </Button>
       <section className="flex items-center gap-4">
         <Avatar me={me} size="size-16" />
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold">

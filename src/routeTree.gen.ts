@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as UsernameRouteImport } from './routes/$username'
 import { Route as AnimeuriRouteImport } from './routes/animeuri'
 import { Route as CautareRouteImport } from './routes/cautare'
+import { Route as ConturiConectateRouteImport } from './routes/conturi-conectate'
 import { Route as CreeazaRouteImport } from './routes/creeaza'
 import { Route as DeseneRouteImport } from './routes/desene'
 import { Route as DeseneAdultiRouteImport } from './routes/desene-adulti'
@@ -43,6 +44,11 @@ const AnimeuriRoute = AnimeuriRouteImport.update({
 const CautareRoute = CautareRouteImport.update({
   id: '/cautare',
   path: '/cautare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConturiConectateRoute = ConturiConectateRouteImport.update({
+  id: '/conturi-conectate',
+  path: '/conturi-conectate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreeazaRoute = CreeazaRouteImport.update({
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/$username': typeof UsernameRoute
   '/animeuri': typeof AnimeuriRoute
   '/cautare': typeof CautareRoute
+  '/conturi-conectate': typeof ConturiConectateRoute
   '/creeaza': typeof CreeazaRoute
   '/desene': typeof DeseneRoute
   '/desene-adulti': typeof DeseneAdultiRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/$username': typeof UsernameRoute
   '/animeuri': typeof AnimeuriRoute
   '/cautare': typeof CautareRoute
+  '/conturi-conectate': typeof ConturiConectateRoute
   '/creeaza': typeof CreeazaRoute
   '/desene': typeof DeseneRoute
   '/desene-adulti': typeof DeseneAdultiRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/$username': typeof UsernameRoute
   '/animeuri': typeof AnimeuriRoute
   '/cautare': typeof CautareRoute
+  '/conturi-conectate': typeof ConturiConectateRoute
   '/creeaza': typeof CreeazaRoute
   '/desene': typeof DeseneRoute
   '/desene-adulti': typeof DeseneAdultiRoute
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/$username'
     | '/animeuri'
     | '/cautare'
+    | '/conturi-conectate'
     | '/creeaza'
     | '/desene'
     | '/desene-adulti'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/$username'
     | '/animeuri'
     | '/cautare'
+    | '/conturi-conectate'
     | '/creeaza'
     | '/desene'
     | '/desene-adulti'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/$username'
     | '/animeuri'
     | '/cautare'
+    | '/conturi-conectate'
     | '/creeaza'
     | '/desene'
     | '/desene-adulti'
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   UsernameRoute: typeof UsernameRoute
   AnimeuriRoute: typeof AnimeuriRoute
   CautareRoute: typeof CautareRoute
+  ConturiConectateRoute: typeof ConturiConectateRoute
   CreeazaRoute: typeof CreeazaRoute
   DeseneRoute: typeof DeseneRoute
   DeseneAdultiRoute: typeof DeseneAdultiRoute
@@ -253,6 +266,13 @@ declare module '@tanstack/react-router' {
       path: '/cautare'
       fullPath: '/cautare'
       preLoaderRoute: typeof CautareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conturi-conectate': {
+      id: '/conturi-conectate'
+      path: '/conturi-conectate'
+      fullPath: '/conturi-conectate'
+      preLoaderRoute: typeof ConturiConectateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/creeaza': {
@@ -340,6 +360,7 @@ const rootRouteChildren: RootRouteChildren = {
   UsernameRoute: UsernameRoute,
   AnimeuriRoute: AnimeuriRoute,
   CautareRoute: CautareRoute,
+  ConturiConectateRoute: ConturiConectateRoute,
   CreeazaRoute: CreeazaRoute,
   DeseneRoute: DeseneRoute,
   DeseneAdultiRoute: DeseneAdultiRoute,

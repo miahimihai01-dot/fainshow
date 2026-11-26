@@ -38,3 +38,4 @@ use the editor.
 - Top-menu sections share `SectionLayout` + `TopTabs`; list rows use `PosterRow` with lazy images so long lists stay light.
 - The home feed (`src/components/VideoFeed.tsx`) owns playback: one active slide chosen by IntersectionObserver, every other `<video>` stays `preload="none"` and paused, so phones never decode more than one video.
 - Sample videos are self-hosted in `public/videos/` and images are small WebP files in `src/assets/`, to keep the app light.
+- Connected-account flags are browser-local preferences keyed by the signed-in FainShow user ID, not OAuth authorization; this isolates accounts without implying access to external platforms.

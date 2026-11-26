@@ -1,5 +1,10 @@
 # FainShow roadmap
 
+## Conturi Conectate
+
+- [x] Pagină accesibilă din Profil și Setări, cu cele opt platforme, sigle și stare salvată separat per cont în acest browser (nu autorizare externă)
+- [x] Verificare conectare, reîncărcare și deconectare; salvarea schimbărilor
+
 - [x] Ecran principal tip TikTok: 3 videoclipuri verticale, swipe sus/jos; pornește automat doar cel vizibil, celelalte oprite
 - [x] Butoane dreapta: Îmi place, Comentarii, Distribuie, Urmărește; jos: utilizator, descriere, melodie
 - [x] Meniu jos: Acasă, Căutare, + Crează, Mesaje, Profil

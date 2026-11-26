@@ -42,6 +42,7 @@
   --color-google-border: var(--google-border);
   --color-google-fg: var(--google-fg);
   --color-bubble-mine: var(--bubble-mine);
+  --color-success: var(--success);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -88,6 +89,8 @@
   --google-border: #8e918f;
   --google-fg: #e3e3e3;
   --bubble-mine: oklch(0.48 0.2 298);
+  /* Connection confirmation only; the app palette remains unchanged. */
+  --success: oklch(0.76 0.18 150);
   --chart-1: oklch(0.6 0.24 298);
   --chart-2: oklch(0.72 0.18 302);
   --chart-3: oklch(0.45 0.16 298);
