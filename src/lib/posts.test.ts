@@ -14,7 +14,13 @@ describe("Posting", () => {
     expect(validatePost("music", { type: "video/mp4", size: 10 })).not.toBeNull();
     expect(validatePost("photo", { type: "audio/mpeg", size: 10 })).not.toBeNull();
   });
-  it("keeps Reels at max 3 minutes but allows longer Video", () => {
+  it("keeps Reels between 1 second and 3 minutes but allows longer Video", () => {
+    expect(validatePost("reel", { type: "video/mp4", size: 10 }, 1)).toBeNull();
+    expect(validatePost("reel", { type: "video/mp4", size: 10 }, 6)).toBeNull();
+    expect(validatePost("reel", { type: "video/mp4", size: 10 }, 180)).toBeNull();
+    expect(validatePost("reel", { type: "video/mp4", size: 10 }, 180.4)).toBeNull();
+    expect(validatePost("reel", { type: "video/mp4", size: 10 }, 0.4)).not.toBeNull();
+    expect(validatePost("reel", { type: "video/mp4", size: 10 }, 0)).not.toBeNull();
     expect(validatePost("reel", { type: "video/mp4", size: 10 }, 181)).not.toBeNull();
     expect(validatePost("video", { type: "video/mp4", size: 10 }, 600)).toBeNull();
   });

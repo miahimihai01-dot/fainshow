@@ -142,7 +142,7 @@ function CreatePage() {
             })}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            {kind === "reel" ? "Video vertical, maxim 3 minute." : "Fișier de maxim 200 MB."}
+            {kind === "reel" ? "Video vertical, de la 1 secundă până la 3 minute." : "Fișier de maxim 200 MB."}
           </p>
 
           <label className="mt-4 flex cursor-pointer flex-col items-center gap-2 rounded-2xl bg-gradient-brand p-6 text-center font-bold text-primary-foreground shadow-glow">
