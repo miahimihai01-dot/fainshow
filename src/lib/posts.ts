@@ -18,7 +18,7 @@ export function validatePost(kind: PostKind, file: { type: string; size: number 
     return kind === "photo" ? "Alege o poză." : kind === "music" ? "Alege un fișier audio." : "Alege un videoclip.";
   }
   if (file.size > MAX_POST_BYTES) return "Fișierul poate avea maxim 200 MB.";
-  if (kind === "reel" && durationSec !== undefined && !(durationSec > 0 && durationSec <= MAX_SHORT_SECONDS)) {
+  if (kind === "reel" && durationSec !== undefined && !(durationSec > 0 && Math.round(durationSec) <= MAX_SHORT_SECONDS)) {
     return "Un Reel poate avea maxim 3 minute. Alege „Video” pentru clipuri mai lungi.";
   }
   return null;
