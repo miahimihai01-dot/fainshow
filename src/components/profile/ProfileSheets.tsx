@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useLang } from "@/hooks/useLang";
+import { describeError, saveErrorMessage } from "@/lib/errors";
 import { LANGUAGES, saveLang } from "@/lib/languages";
 import { forgetAccount, loadAccounts, type SavedAccount } from "@/lib/accounts";
 import type { PublicProfile } from "@/lib/library";
@@ -32,7 +33,9 @@ async function saveProfile(uid: string, patch: Partial<Pick<PublicProfile, "user
 function errText(e: unknown) {
   const msg = e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e);
   if (/duplicate|unique/i.test(msg)) return "Numele de utilizator e deja luat.";
-  return "Nu am putut salva. Încearcă din nou.";
+  const detail = describeError(e);
+  console.error("Save failed:", detail);
+  return saveErrorMessage(detail, "Nu am putut salva. Încearcă din nou.", { tooLarge: "Poza trebuie să aibă maxim 5 MB." });
 }
 
 const USERNAME = /^[a-z0-9._]{3,24}$/;

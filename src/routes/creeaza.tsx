@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { describeError, saveErrorMessage } from "@/lib/errors";
 import { POST_KINDS, validatePost, type PostKind } from "@/lib/posts";
 
 export const Route = createFileRoute("/creeaza")({
@@ -43,26 +44,6 @@ function readDuration(file: File, kind: PostKind): Promise<number> {
     };
     el.src = url;
   });
-}
-
-function describeError(err: unknown): string {
-  if (err && typeof err === "object") {
-    const e = err as { message?: unknown; statusCode?: unknown; status?: unknown; code?: unknown };
-    const parts = [e.statusCode ?? e.status, e.code, e.message].filter((x) => x !== undefined && x !== null && x !== "");
-    if (parts.length) return parts.map(String).join(" · ").slice(0, 300);
-  }
-  return String(err).slice(0, 300);
-}
-
-/** Turns the raw failure into the real reason, so the user knows what to do. */
-function publishErrorMessage(detail: string): string {
-  const d = detail.toLowerCase();
-  if (/jwt|token|unauthori|not authenticated|401|403|row-level security|42501/.test(d)) return "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.";
-  if (/payload too large|413|maximum allowed size|exceeded/.test(d)) return "Fișierul poate avea maxim 200 MB.";
-  if (/mime|content type|invalid_mime|415/.test(d)) return "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.";
-  if (/check constraint|23514/.test(d)) return "Un Reel poate avea între 1 secundă și 3 minute. Alege „Video” pentru clipuri mai lungi.";
-  if (/failed to fetch|network|load failed|timeout|aborted/.test(d)) return "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.";
-  return "Nu am putut publica. Încearcă din nou.";
 }
 
 function CreatePage() {
@@ -125,7 +106,10 @@ function CreatePage() {
     } catch (err) {
       const detail = describeError(err);
       console.error("Publish failed:", detail);
-      setError(publishErrorMessage(detail));
+      setError(saveErrorMessage(detail, "Nu am putut publica. Încearcă din nou.", {
+          tooLarge: "Fișierul poate avea maxim 200 MB.",
+          invalid: "Un Reel poate avea între 1 secundă și 3 minute. Alege „Video” pentru clipuri mai lungi.",
+        }));
       setErrorDetail(detail);
     } finally {
       setBusy(false);
