@@ -242,5 +242,10 @@
   "Închide": "Kapat",
   "Închide comentariile": "Yorumları kapat",
   "Șterge căutarea": "Aramayı temizle",
-  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "Sana bir e-posta gönderdik. Hesabını doğrulamak için bağlantıya tıkla."
+  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "Sana bir e-posta gönderdik. Hesabını doğrulamak için bağlantıya tıkla.",
+  "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.": "Oturumun sona erdi. Çıkış yap, tekrar giriş yap ve yeniden dene.",
+  "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.": "Bu dosya biçimi desteklenmiyor. Başka bir dosya dene.",
+  "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.": "Bağlantı kesildi. İnternetini kontrol et ve tekrar dene.",
+  "Nu am putut publica. Încearcă din nou.": "Yayınlanamadı. Tekrar dene.",
+  "Detalii:": "Ayrıntılar:"
 }

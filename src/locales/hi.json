@@ -242,5 +242,10 @@
   "Închide": "बंद करें",
   "Închide comentariile": "टिप्पणियाँ बंद करें",
   "Șterge căutarea": "खोज साफ़ करें",
-  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "हमने आपको एक ईमेल भेजा है। अपने खाते की पुष्टि करने के लिए लिंक पर क्लिक करें।"
+  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "हमने आपको एक ईमेल भेजा है। अपने खाते की पुष्टि करने के लिए लिंक पर क्लिक करें।",
+  "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.": "आपका सत्र समाप्त हो गया। साइन आउट करें, फिर से साइन इन करें और दोबारा कोशिश करें।",
+  "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.": "यह फ़ाइल फ़ॉर्मेट समर्थित नहीं है। दूसरी फ़ाइल आज़माएँ।",
+  "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.": "कनेक्शन टूट गया। अपना इंटरनेट जाँचें और दोबारा कोशिश करें।",
+  "Nu am putut publica. Încearcă din nou.": "प्रकाशित नहीं हो सका। दोबारा कोशिश करें।",
+  "Detalii:": "विवरण:"
 }

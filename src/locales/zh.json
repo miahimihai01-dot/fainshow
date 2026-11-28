@@ -242,5 +242,10 @@
   "Închide": "关闭",
   "Închide comentariile": "关闭评论",
   "Șterge căutarea": "清除搜索",
-  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "我们已向你发送了一封邮件。请点击链接以验证你的账号。"
+  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "我们已向你发送了一封邮件。请点击链接以验证你的账号。",
+  "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.": "会话已过期。请退出后重新登录再试。",
+  "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.": "不支持此文件格式。请换一个文件。",
+  "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.": "连接已中断。请检查网络后重试。",
+  "Nu am putut publica. Încearcă din nou.": "无法发布。请重试。",
+  "Detalii:": "详情："
 }

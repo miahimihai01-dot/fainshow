@@ -243,5 +243,10 @@
   "Închide": "إغلاق",
   "Închide comentariile": "إغلاق التعليقات",
   "Șterge căutarea": "مسح البحث",
-  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "أرسلنا لك بريدًا إلكترونيًا. اضغط على الرابط لتأكيد حسابك."
+  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "أرسلنا لك بريدًا إلكترونيًا. اضغط على الرابط لتأكيد حسابك.",
+  "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.": "انتهت جلستك. سجّل الخروج ثم ادخل مجددًا وحاول مرة أخرى.",
+  "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.": "صيغة هذا الملف غير مدعومة. جرّب ملفًا آخر.",
+  "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.": "انقطع الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+  "Nu am putut publica. Încearcă din nou.": "تعذّر النشر. حاول مرة أخرى.",
+  "Detalii:": "التفاصيل:"
 }

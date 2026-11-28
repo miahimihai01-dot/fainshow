@@ -239,5 +239,10 @@
   "Închide": "Close",
   "Închide comentariile": "Close comments",
   "Șterge căutarea": "Clear search",
-  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "We sent you an email. Click the link to confirm your account."
+  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "We sent you an email. Click the link to confirm your account.",
+  "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.": "Your session expired. Sign out, sign in again and retry.",
+  "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.": "This file format isn't supported. Try another file.",
+  "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.": "The connection dropped. Check your internet and try again.",
+  "Nu am putut publica. Încearcă din nou.": "Couldn't publish. Please try again.",
+  "Detalii:": "Details:"
 }

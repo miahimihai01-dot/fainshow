@@ -239,5 +239,10 @@
   "Închide": "Zamknij",
   "Închide comentariile": "Zamknij komentarze",
   "Șterge căutarea": "Wyczyść wyszukiwanie",
-  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "Wysłaliśmy Ci e-mail. Kliknij link, aby potwierdzić konto."
+  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "Wysłaliśmy Ci e-mail. Kliknij link, aby potwierdzić konto.",
+  "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.": "Sesja wygasła. Wyloguj się, zaloguj ponownie i spróbuj jeszcze raz.",
+  "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.": "Ten format pliku nie jest obsługiwany. Wybierz inny plik.",
+  "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.": "Połączenie zostało przerwane. Sprawdź internet i spróbuj ponownie.",
+  "Nu am putut publica. Încearcă din nou.": "Nie udało się opublikować. Spróbuj ponownie.",
+  "Detalii:": "Szczegóły:"
 }

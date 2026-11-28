@@ -244,5 +244,10 @@
   "Închide": "閉じる",
   "Închide comentariile": "コメントを閉じる",
   "Șterge căutarea": "検索履歴を削除",
-  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "メールを送信しました。リンクをタップしてアカウントを有効化してください。"
+  "Ți-am trimis un email. Apasă pe link ca să-ți confirmi contul.": "メールを送信しました。リンクをタップしてアカウントを有効化してください。",
+  "Sesiunea a expirat. Ieși din cont, intră din nou și încearcă iar.": "セッションの有効期限が切れました。ログアウトして再ログインし、もう一度お試しください。",
+  "Formatul acestui fișier nu e acceptat. Încearcă alt fișier.": "このファイル形式には対応していません。別のファイルをお試しください。",
+  "Conexiunea s-a întrerupt. Verifică internetul și încearcă din nou.": "接続が切れました。インターネットを確認してもう一度お試しください。",
+  "Nu am putut publica. Încearcă din nou.": "公開できませんでした。もう一度お試しください。",
+  "Detalii:": "詳細："
 }
