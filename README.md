@@ -1,4 +1,4 @@
-# Remix of FainShow: Filme și Shorts
+#FainShow: Filme și Shorts
 
 Create a simple light app called FainShow, fast, no freeze.
 
@@ -6,14 +6,14 @@ Home with 6 movies, Shorts with 3 videos play on click only, Shop with 4 product
 
 Bottom menu: Home, Shorts, Shop. Dark theme, red black, Romanian.
 
-This project was built with [Lovable](https://lovable.dev).
+This project was built with [FainShow](https://fainshow.ro).
 
-## Build with Lovable
+## FainShow 
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ea8fac28-d248-442e-8eec-920c327a3a5a).
+Continue developing this project in the [FainShow](https://fainshow.dev/ea8fac28-d248-442e-8eec-920c327a3a5a).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Ship faster**: describe what you want to build and fain show handles the code.
+- **Stay in sync**: every change made in FAINSHOW is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
