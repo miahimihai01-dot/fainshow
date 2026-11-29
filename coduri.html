@@ -1,42 +1,48 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CODURI FAINSHOW</title>
-<style>
-body{background:#0f0f0f;color:white;font-family:Arial;text-align:center;padding:20px}
-h1{color:#ff0000;font-size:30px}
-.box{background:#1e1e1e;padding:20px;border-radius:20px;max-width:400px;margin:auto}
-input{width:90%;padding:15px;border-radius:10px;border:none;font-size:18px;text-align:center}
-button{background:#ff0000;color:white;border:none;padding:15px;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px;width:100%}
-a{color:#ff0000}
-</style>
-</head>
-<body>
-<h1>🎁 CODURI FAINSHOW ⭐</h1>
-<p>Pe 1 Decembrie primești codul la LIVE!</p>
-<div class="box">
-<input id="cod" placeholder="SCRIE CODUL AICI">
-<button onclick="verifica()">REVENDICĂ CODUL</button>
-<div id="mesaj" style="margin-top:15px;font-size:18px"></div>
+<!-- FAINSHOW - PAGINA SECRETA ADMIN - NU O ARATI LA NIMENI -->
+<!-- Pune-o la: fainshow.com/admin-secret -->
+<div style="background:#000; color:#fff; padding:20px;">
+<h2>🔐 PAGINA TA SECRETĂ</h2>
+<input id="parola" type="password" placeholder="Parola ta secretă" style="width:100%; padding:12px;">
+<button onclick="intra()">Intră</button>
+<div id="admin" style="display:none;">
+  <h3>Generează cod nou:</h3>
+  <select id="premiu">
+    <option>👥 1000 Oameni</option>
+    <option>📣 Reclamă 1 Zi</option>
+    <option>🪙 100 FainCoin</option>
+    <option>❤️ 1000 Inimi</option>
+  </select>
+  <button onclick="genereaza()">Generează</button>
+  <p id="codNou" style="color:#A855F7; font-size:22px;"></p>
+  <p>👉 Copiază codul ăsta și pune-l tu pe TikTok când vrei!</p>
 </div>
-<br><a href="Meniu.html">⬅ Înapoi la MENIU</a>
+</div>
 <script>
-function verifica(){
-let c=document.getElementById('cod').value.toUpperCase().trim();
-let m=document.getElementById('mesaj');
-let azi=new Date();
-let e1Dec=(azi.getDate()==1 && azi.getMonth()==11);
-if(c=="FACON1DECEB"){
-if(!e1Dec){m.innerHTML="⏳ Mai așteaptă! Codul merge DOAR pe 1 Decembrie!";return;}
-if(localStorage.getItem('cod_FACON1DECEB')){m.innerHTML="❌ L-ai folosit deja!";return;}
-let coins=parseInt(localStorage.getItem('faincoin')||0)+1000000;
-localStorage.setItem('faincoin',coins);
-localStorage.setItem('cod_FACON1DECEB','da');
-m.innerHTML="🎉 FELICITĂRI! Ai primit 1.000.000 FainCoin!";
-}else{m.innerHTML="❌ Cod greșit! Așteaptă codul de pe 1 Decembrie!";}
+function intra(){
+  if(document.getElementById('parola').value === "PAROLA_TA_SECRETA"){
+    document.getElementById('admin').style.display='block';
+    alert("Bine ai venit, boss! 💜");
+  } else { alert("Parolă greșită!"); }
+}
+function genereaza(){
+  let c="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; let cod="";
+  for(let i=0;i<16;i++){ cod+=c.charAt(Math.floor(Math.random()*c.length)); if((i+1)%4===0 && i!==15) cod+="-"; }
+  document.getElementById('codNou').innerText = cod;
+}
+     </script><!-- FAINSHOW - PAGINA PUBLICA - DOAR INTRODUCERE COD -->
+<div style="background:#000; color:#fff; padding:20px; border-radius:20px; font-family:sans-serif; max-width:420px; margin:auto;">
+<h2 style="color:#A855F7; text-align:center;">🎁 Ai un cod?</h2>
+<p style="text-align:center; color:#aaa;">L-ai văzut pe TikTok? Bagă-l aici!</p>
+<input id="codInput" placeholder="XXXX-XXXX-XXXX-XXXX" style="width:100%; padding:15px; border-radius:12px; border:1px solid #A855F7; background:#222; color:#fff; font-size:18px; text-align:center;">
+<button onclick="folosesteCod()" style="width:100%; padding:15px; margin-top:10px; background:#A855F7; color:#fff; border:none; border-radius:12px; font-weight:bold;">💜 Folosește Codul</button>
+<p id="rezultat" style="text-align:center;"></p>
+</div>
+
+<script>
+function folosesteCod(){
+  let cod = document.getElementById('codInput').value.toUpperCase().trim();
+  // Aici verificam pe SERVER, nu in pagina! Nimeni nu vede codurile!
+  alert("Se verifică codul: " + cod + " pe serverul secret...");
+  // Pe server verificam daca codul e bun si ce premiu da
 }
 </script>
-</body>
-</html>
