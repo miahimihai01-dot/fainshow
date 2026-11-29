@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,12 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
 
 - App content (clips, movies, anime, cartoons, manga) lives in `src/lib/content.ts` as static data, including the short-video length rule; pages import it directly.
-- Messaging is the only backend feature: Lovable Cloud tables (profiles, conversations, conversation_participants, messages) guarded by RLS via `is_participant`; one-to-one chats are created only through the `start_conversation` RPC so duplicates can't happen.
+- Backend tables use Lovable Cloud with RLS. One-to-one chats are created only through `start_conversation`; news announcements are publicly readable and only the separate `user_roles` admin role may publish, edit, or delete them through `has_role`.
 - Live chat updates use a private per-user broadcast topic `user:<id>` rung by a trigger on new messages (not postgres_changes), so each client keeps one channel; the client just refetches the affected queries.
 - Chat data helpers and query keys live in `src/lib/chat.ts`; the Mesaje page reads data in the browser because it needs the signed-in session.
 - Top-menu sections share `SectionLayout` + `TopTabs`; list rows use `PosterRow` with lazy images so long lists stay light.

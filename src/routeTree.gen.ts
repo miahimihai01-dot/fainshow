@@ -20,6 +20,7 @@ import { Route as DeseneAdultiRouteImport } from './routes/desene-adulti'
 import { Route as MesajeRouteImport } from './routes/mesaje'
 import { Route as MuzicaRouteImport } from './routes/muzica'
 import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as StiriRouteImport } from './routes/stiri'
 import { Route as FilmeIndexRouteImport } from './routes/filme.index'
 import { Route as FilmeIdRouteImport } from './routes/filme.$id'
 import { Route as MangaIndexRouteImport } from './routes/manga.index'
@@ -81,6 +82,11 @@ const ProfilRoute = ProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StiriRoute = StiriRouteImport.update({
+  id: '/stiri',
+  path: '/stiri',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FilmeIndexRoute = FilmeIndexRouteImport.update({
   id: '/filme/',
   path: '/filme/',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/mesaje': typeof MesajeRoute
   '/muzica': typeof MuzicaRoute
   '/profil': typeof ProfilRoute
+  '/stiri': typeof StiriRoute
   '/filme/$id': typeof FilmeIdRoute
   '/manga/$id': typeof MangaIdRoute
   '/video/$id': typeof VideoIdRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/mesaje': typeof MesajeRoute
   '/muzica': typeof MuzicaRoute
   '/profil': typeof ProfilRoute
+  '/stiri': typeof StiriRoute
   '/filme/$id': typeof FilmeIdRoute
   '/manga/$id': typeof MangaIdRoute
   '/video/$id': typeof VideoIdRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/mesaje': typeof MesajeRoute
   '/muzica': typeof MuzicaRoute
   '/profil': typeof ProfilRoute
+  '/stiri': typeof StiriRoute
   '/filme/$id': typeof FilmeIdRoute
   '/manga/$id': typeof MangaIdRoute
   '/video/$id': typeof VideoIdRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/mesaje'
     | '/muzica'
     | '/profil'
+    | '/stiri'
     | '/filme/$id'
     | '/manga/$id'
     | '/video/$id'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/mesaje'
     | '/muzica'
     | '/profil'
+    | '/stiri'
     | '/filme/$id'
     | '/manga/$id'
     | '/video/$id'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/mesaje'
     | '/muzica'
     | '/profil'
+    | '/stiri'
     | '/filme/$id'
     | '/manga/$id'
     | '/video/$id'
@@ -231,6 +243,7 @@ export interface RootRouteChildren {
   MesajeRoute: typeof MesajeRoute
   MuzicaRoute: typeof MuzicaRoute
   ProfilRoute: typeof ProfilRoute
+  StiriRoute: typeof StiriRoute
   FilmeIdRoute: typeof FilmeIdRoute
   MangaIdRoute: typeof MangaIdRoute
   VideoIdRoute: typeof VideoIdRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stiri': {
+      id: '/stiri'
+      path: '/stiri'
+      fullPath: '/stiri'
+      preLoaderRoute: typeof StiriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/filme/': {
       id: '/filme/'
       path: '/filme'
@@ -367,6 +387,7 @@ const rootRouteChildren: RootRouteChildren = {
   MesajeRoute: MesajeRoute,
   MuzicaRoute: MuzicaRoute,
   ProfilRoute: ProfilRoute,
+  StiriRoute: StiriRoute,
   FilmeIdRoute: FilmeIdRoute,
   MangaIdRoute: MangaIdRoute,
   VideoIdRoute: VideoIdRoute,

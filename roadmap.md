@@ -1,5 +1,14 @@
 # FainShow roadmap
 
+## Știri de la administratori
+
+- [x] Pagină Știri în meniul de sus, cu anunțuri publice pentru comunitate
+- [x] Anunțuri salvate în backend, cu titlu, conținut, autor și dată
+- [x] Publicare, editare și ștergere doar pentru administratori, verificate prin permisiuni server-side
+- [x] Traduceri pentru interfață în toate limbile disponibile
+- [x] Verificare în aplicație, teste și salvare Git
+- [ ] Atribuirea rolului de administrator contului indicat de utilizator
+
 ## Conturi Conectate
 
 - [x] Pagină accesibilă din Profil și Setări, cu cele opt platforme, sigle și stare salvată separat per cont în acest browser (nu autorizare externă)

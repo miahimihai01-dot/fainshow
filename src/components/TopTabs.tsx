@@ -1,7 +1,11 @@
 import { Link } from "@tanstack/react-router";
 
+import { useLang } from "@/hooks/useLang";
+import { NEWS_COPY } from "@/lib/news-copy";
+
 const tabs = [
   { to: "/", label: "Reels" },
+  { to: "/stiri", label: "Știri" },
   { to: "/filme", label: "Filme" },
   { to: "/animeuri", label: "Anime" },
   { to: "/desene", label: "Desene" },
@@ -12,6 +16,7 @@ const tabs = [
 
 /** Separate top-menu categories; each page searches only its own content. */
 export function TopTabs({ overlay = false }: { overlay?: boolean }) {
+  const lang = useLang();
   return (
     <nav aria-label="Secțiuni">
       <ul className="flex items-center gap-1 overflow-x-auto px-2">
@@ -29,7 +34,7 @@ export function TopTabs({ overlay = false }: { overlay?: boolean }) {
                 "aria-current": "page",
               }}
             >
-              {label}
+              {to === "/stiri" ? NEWS_COPY[lang].news : label}
             </Link>
           </li>
         ))}

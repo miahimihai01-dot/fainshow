@@ -15,6 +15,13 @@
       "when": 1795634091179,
       "tag": "0001_restore_profile_trigger_again",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795984352813,
+      "tag": "0002_add_admin_news",
+      "breakpoints": true
     }
   ]
 }
