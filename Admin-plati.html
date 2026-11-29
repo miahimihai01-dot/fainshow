@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADMIN Plăți - FainShow</title></head>
+<body style="margin:0;background:#1a0a2e;color:#fff;font-family:sans-serif;">
+<div style="max-width:450px;margin:auto;padding:16px;">
+<h2 style="text-align:center;">👑 ADMIN - Plăți Creatori</h2>
+<p style="text-align:center;">Total încasat: <b id="totalIncasat">0</b> RON | Tu (20%): <b id="totalTu">0</b> RON | De plătit: <b id="totalDePlata">0</b> RON</p>
+
+<div id="lista"></div>
+
+<button onclick="adaugaCreator()" style="width:100%;padding:14px;background:#FFD700;color:#000;border:none;border-radius:12px;font-weight:bold;margin-top:10px;">+ Adaugă Creator Nou</button>
+</div>
+<script>
+let creatori = [
+  {nume:"@andrei_live", total:220, platit:false},
+  {nume:"@ioana_show", total:55, platit:false},
+  {nume:"@mihai_fun", total:17.50, platit:true},
+];
+function afiseaza(){
+  let h=""; let tot=0, tu=0, dePlata=0;
+  creatori.forEach(function(c,i){
+    let ei = c.total * 0.80;
+    let alTau = c.total * 0.20;
+    tot+=c.total; tu+=alTau; if(!c.platit) dePlata+=ei;
+    h+= '<div style="background:#2d1b4e;padding:14px;border-radius:14px;margin:8px 0;">'
+    + '<b>'+c.nume+'</b> ' + (c.platit ? '✅ PLĂTIT' : '⏳ DE PLĂTIT')
+    + '<br>Total cadouri: '+c.total.toFixed(2)+' RON'
+    + '<br>Ei iau 80%: <b style="color:#FFD700;">'+ei.toFixed(2)+' RON</b>'
+    + '<br>Tu iei 20%: '+alTau.toFixed(2)+' RON'
+    + (c.platit ? '' : '<br><button onclick="plateste('+i+')" style="width:100%;padding:10px;margin-top:8px;background:#00C853;color:#fff;border:none;border-radius:10px;font-weight:bold;">Am Plătit - Trimite pe Revolut 💸</button>')
+    + '</div>';
+  });
+  document.getElementById('lista').innerHTML=h;
+  document.getElementById('totalIncasat').innerText=tot.toFixed(2);
+  document.getElementById('totalTu').innerText=tu.toFixed(2);
+  document.getElementById('totalDePlata').innerText=dePlata.toFixed(2);
+}
+function plateste(i){
+  let ei = creatori[i].total * 0.80;
+  if(confirm("Ai trimis "+ei.toFixed(2)+" RON către "+creatori[i].nume+" pe Revolut?")){ creatori[i].platit=true; afiseaza(); alert("✅ Marcat ca plătit!"); }
+}
+function adaugaCreator(){
+  let n = prompt("Numele creatorului? ex: @nume");
+  let t = prompt("Cât a strâns din cadouri în RON? ex: 100");
+  if(n && t){ creatori.push({nume:n, total:parseFloat(t), platit:false}); afiseaza(); }
+}
+afiseaza();
+</script>
+</body></html>
