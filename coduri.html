@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODURI FAINSHOW</title>
+<style>
+body{background:#0f0f0f;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#ff0000;font-size:30px}
+.box{background:#1e1e1e;padding:20px;border-radius:20px;max-width:400px;margin:auto}
+input{width:90%;padding:15px;border-radius:10px;border:none;font-size:18px;text-align:center}
+button{background:#ff0000;color:white;border:none;padding:15px;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px;width:100%}
+a{color:#ff0000}
+</style>
+</head>
+<body>
+<h1>🎁 CODURI FAINSHOW ⭐</h1>
+<p>Pe 1 Decembrie primești codul la LIVE!</p>
+<div class="box">
+<input id="cod" placeholder="SCRIE CODUL AICI">
+<button onclick="verifica()">REVENDICĂ CODUL</button>
+<div id="mesaj" style="margin-top:15px;font-size:18px"></div>
+</div>
+<br><a href="Meniu.html">⬅ Înapoi la MENIU</a>
+<script>
+function verifica(){
+let c=document.getElementById('cod').value.toUpperCase().trim();
+let m=document.getElementById('mesaj');
+let azi=new Date();
+let e1Dec=(azi.getDate()==1 && azi.getMonth()==11);
+if(c=="FACON1DECEB"){
+if(!e1Dec){m.innerHTML="⏳ Mai așteaptă! Codul merge DOAR pe 1 Decembrie!";return;}
+if(localStorage.getItem('cod_FACON1DECEB')){m.innerHTML="❌ L-ai folosit deja!";return;}
+let coins=parseInt(localStorage.getItem('faincoin')||0)+1000000;
+localStorage.setItem('faincoin',coins);
+localStorage.setItem('cod_FACON1DECEB','da');
+m.innerHTML="🎉 FELICITĂRI! Ai primit 1.000.000 FainCoin!";
+}else{m.innerHTML="❌ Cod greșit! Așteaptă codul de pe 1 Decembrie!";}
+}
+</script>
+</body>
+</html>
