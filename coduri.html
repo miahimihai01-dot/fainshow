@@ -1,48 +1,86 @@
-<!-- FAINSHOW - PAGINA SECRETA ADMIN - NU O ARATI LA NIMENI -->
-<!-- Pune-o la: fainshow.com/admin-secret -->
-<div style="background:#000; color:#fff; padding:20px;">
-<h2>🔐 PAGINA TA SECRETĂ</h2>
-<input id="parola" type="password" placeholder="Parola ta secretă" style="width:100%; padding:12px;">
-<button onclick="intra()">Intră</button>
-<div id="admin" style="display:none;">
-  <h3>Generează cod nou:</h3>
-  <select id="premiu">
-    <option>👥 1000 Oameni</option>
-    <option>📣 Reclamă 1 Zi</option>
-    <option>🪙 100 FainCoin</option>
-    <option>❤️ 1000 Inimi</option>
-  </select>
-  <button onclick="genereaza()">Generează</button>
-  <p id="codNou" style="color:#A855F7; font-size:22px;"></p>
-  <p>👉 Copiază codul ăsta și pune-l tu pe TikTok când vrei!</p>
+<!-- FAINSHOW - OAMENII BAGA CODUL + TU IL FACI -->
+<div style="background:#000;color:#fff;padding:20px;border-radius:20px;font-family:sans-serif;max-width:420px;margin:auto;text-align:center;">
+
+<h2 style="color:#A855F7;">FAINSHOW 💜</h2>
+
+<!-- PARTEA 1 - PENTRU OAMENI -->
+<h3>🎁 Ai un cod de la mine?</h3>
+<p style="color:#aaa;">Bagă codul pe care l-am pus pe TikTok:</p>
+<input id="codOameni" placeholder="Ex: FAIN-4832-1928" style="width:100%;padding:15px;border-radius:12px;background:#222;color:#fff;border:1px solid #A855F7;text-align:center;font-size:16px;">
+<button onclick="folosesteCod()" style="width:100%;padding:15px;margin-top:10px;background:#fff;color:#000;border:none;border-radius:12px;font-weight:bold;">FOLOSEȘTE CODUL 🎁</button>
+<div id="rezultatOameni" style="margin-top:10px;"></div>
+
+<hr style="border:1px solid #333;margin:20px 0;">
+
+<!-- PARTEA 2 - PENTRU TINE, CREATORUL -->
+<h3 style="color:#A855F7;">🔒 Zonă Creator</h3>
+<div id="loginBox">
+<input id="parola" type="password" placeholder="Parola Creator" style="width:100%;padding:15px;border-radius:12px;background:#222;color:#fff;border:1px solid #A855F7;text-align:center;">
+<button onclick="intra()" style="width:100%;padding:15px;margin-top:10px;background:#A855F7;color:#fff;border:none;border-radius:12px;font-weight:bold;">INTRĂ CA CREATOR 💜</button>
+<p id="eroare" style="color:#ff5555;"></p>
 </div>
+
+<div id="creatorBox" style="display:none;">
+<p>Salut Creator! Setează codul tău:</p>
+<input id="codSetat" placeholder="Scrie codul tău, ex: FAIN-ANDREI-1" style="width:100%;padding:15px;border-radius:12px;background:#222;color:#fff;border:1px solid #A855F7;text-align:center;">
+<select id="premiu" style="width:100%;padding:15px;margin-top:10px;border-radius:12px;background:#222;color:#fff;">
+<option value="1000 Oameni">👥 1000 Oameni</option>
+<option value="Reclama 1 Zi">📣 Reclamă 1 Zi</option>
+<option value="100 FainCoin">🪙 100 FainCoin</option>
+<option value="1000 FainCoin">🪙 1000 FainCoin</option>
+<option value="100 Inimi">❤️ 100 Inimi</option>
+</select>
+<button onclick="salveazaCod()" style="width:100%;padding:15px;margin-top:10px;background:#A855F7;color:#fff;border:none;border-radius:12px;font-weight:bold;">SALVEAZĂ CODUL ✅</button>
+<button onclick="genereazaRandom()" style="width:100%;padding:12px;margin-top:10px;background:#333;color:#fff;border:none;border-radius:12px;">SAU GENEREAZĂ AUTOMAT 🎲</button>
+<div id="listaMea" style="margin-top:15px;text-align:left;"></div>
 </div>
-<script>
-function intra(){
-  if(document.getElementById('parola').value === "PAROLA_TA_SECRETA"){
-    document.getElementById('admin').style.display='block';
-    alert("Bine ai venit, boss! 💜");
-  } else { alert("Parolă greșită!"); }
-}
-function genereaza(){
-  let c="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; let cod="";
-  for(let i=0;i<16;i++){ cod+=c.charAt(Math.floor(Math.random()*c.length)); if((i+1)%4===0 && i!==15) cod+="-"; }
-  document.getElementById('codNou').innerText = cod;
-}
-     </script><!-- FAINSHOW - PAGINA PUBLICA - DOAR INTRODUCERE COD -->
-<div style="background:#000; color:#fff; padding:20px; border-radius:20px; font-family:sans-serif; max-width:420px; margin:auto;">
-<h2 style="color:#A855F7; text-align:center;">🎁 Ai un cod?</h2>
-<p style="text-align:center; color:#aaa;">L-ai văzut pe TikTok? Bagă-l aici!</p>
-<input id="codInput" placeholder="XXXX-XXXX-XXXX-XXXX" style="width:100%; padding:15px; border-radius:12px; border:1px solid #A855F7; background:#222; color:#fff; font-size:18px; text-align:center;">
-<button onclick="folosesteCod()" style="width:100%; padding:15px; margin-top:10px; background:#A855F7; color:#fff; border:none; border-radius:12px; font-weight:bold;">💜 Folosește Codul</button>
-<p id="rezultat" style="text-align:center;"></p>
+
 </div>
 
 <script>
-function folosesteCod(){
-  let cod = document.getElementById('codInput').value.toUpperCase().trim();
-  // Aici verificam pe SERVER, nu in pagina! Nimeni nu vede codurile!
-  alert("Se verifică codul: " + cod + " pe serverul secret...");
-  // Pe server verificam daca codul e bun si ce premiu da
+// AICI SE ȚIN CODURILE TALE - TU LE SETEZI!
+let codurileMele = {};
+// Cod de test, ca să vezi cum merge
+codurileMele["FAIN-SHOW-2026-TEST"] = "100 FainCoin";
+
+function intra(){
+  let p = document.getElementById('parola').value;
+  if(p === "Fain38261"){
+    document.getElementById('creatorBox').style.display = "block";
+    document.getElementById('loginBox').style.display = "none";
+  } else {
+    document.getElementById('eroare').innerHTML = "❌ Parolă greșită! Doar Fain38261 merge!";
+  }
 }
+function salveazaCod(){
+  let cod = document.getElementById('codSetat').value.trim().toUpperCase();
+  let premiu = document.getElementById('premiu').value;
+  if(!cod){ alert("Scrie un cod mai întâi!"); return; }
+  codurileMele[cod] = premiu;
+  arataLista();
+  alert("✅ Cod salvat: " + cod + " = " + premiu + " - Oamenii îl pot folosi acum!");
+}
+function genereazaRandom(){
+  let cod = "FAIN-" + Math.floor(1000+Math.random()*9000) + "-" + Math.floor(1000+Math.random()*9000);
+  let premiu = document.getElementById('premiu').value;
+  codurileMele[cod] = premiu;
+  document.getElementById('codSetat').value = cod;
+  arataLista();
+}
+function arataLista(){
+  let html = "<p><b>Codurile tale active:</b></p>";
+  for(let c in codurileMele){
+    html += "<div style='background:#222;padding:10px;margin:5px 0;border-radius:12px;border:1px solid #A855F7;'><b style='color:#A855F7;'>" + c + "</b><br>Premiu: " + codurileMele[c] + " ✅</div>";
+  }
+  document.getElementById('listaMea').innerHTML = html;
+}
+function folosesteCod(){
+  let cod = document.getElementById('codOameni').value.trim().toUpperCase();
+  if(codurileMele[cod]){
+    document.getElementById('rezultatOameni').innerHTML = "<div style='background:#1a3d1a;padding:15px;border-radius:12px;'>🎉 FELICITĂRI! Cod BUN!<br> Ai primit: <b>" + codurileMele[cod] + "</b></div>";
+  } else {
+    document.getElementById('rezultatOameni').innerHTML = "<div style='background:#3d1a1a;padding:15px;border-radius:12px;'>❌ Cod greșit sau nu există!</div>";
+  }
+}
+arataLista();
 </script>
