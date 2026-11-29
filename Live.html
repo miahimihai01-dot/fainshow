@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVE FAINSHOW</title>
+<style>
+body{background:#0f0f0f;color:white;font-family:Arial;text-align:center;padding:20px;margin:0}
+.antet{background:#ff0000;padding:15px;font-size:28px;font-weight:bold}
+.box{background:#1e1e1e;padding:20px;border-radius:20px;max-width:400px;margin:20px auto}
+button{background:#ff0000;color:white;border:none;padding:18px;border-radius:10px;font-size:20px;font-weight:bold;width:100%}
+a{color:#ff0000}
+</style>
+</head>
+<body>
+<div class="antet">FAINSHOW ★ LIVE</div>
+<h1 style="font-size:40px">📺 LIVE - 1 DECEMBRIE</h1>
+<div class="box">
+<h2 id="text">Se pregătește LIVE-ul...</h2>
+<p id="numar" style="font-size:30px;color:#ff0000;font-weight:bold"></p>
+<button onclick="intra()">INTRĂ LA LIVE</button>
+<p style="color:#aaa;font-size:14px">Codul de lansare se dă la LIVE: FACON1DECEB<br>= 1.000.000 FainCoin</p>
+</div>
+<br><a href="Meniu.html">⬅ Înapoi la MENIU</a>
+<script>
+let azi=new Date();
+let e1Dec=(azi.getDate()==1 && azi.getMonth()==11);
+let t=document.getElementById('text');
+let n=document.getElementById('numar');
+if(e1Dec){ t.innerHTML="🔴 SUNEM LIVE ACUM!"; n.innerHTML="INTRĂ ACUM!"; }
+else { t.innerHTML="⏳ LIVE-ul începe pe 1 Decembrie!"; n.innerHTML="Mai sunt "+(1-azi.getDate())+" zile!"; }
+function intra(){
+if(e1Dec){ alert("Bine ai venit la LIVE! Codul tău este: FACON1DECEB"); }
+else { alert("Mai așteaptă! LIVE-ul începe pe 1 Decembrie!"); }
+}
+</script>
+</body>
+  </html>
