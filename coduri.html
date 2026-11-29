@@ -84,3 +84,29 @@ function folosesteCod(){
 }
 arataLista();
 </script>
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAINSHOW Coduri</title></head>
+<body style="margin:0;background:#000;font-family:sans-serif;">
+<div style="background:#000;color:#fff;padding:20px;border-radius:20px;max-width:420px;margin:auto;text-align:center;">
+<h2 style="color:#A855F7;">FAINSHOW Coduri 💜</h2>
+<p>Bagă codul de pe TikTok:</p>
+<input id="cod" placeholder="FAIN-..." style="width:100%;padding:15px;border-radius:12px;background:#222;color:#fff;border:1px solid #A855F7;text-align:center;box-sizing:border-box;">
+<button onclick="foloseste()" style="width:100%;padding:15px;margin-top:10px;background:#A855F7;color:#fff;border:none;border-radius:12px;font-weight:bold;">FOLOSEȘTE CODUL 🎁</button>
+<div id="rez" style="margin-top:10px;"></div>
+<hr style="border-color:#333;">
+<h3>🔒 Creator</h3>
+<input id="parola" type="password" placeholder="Parola" style="width:100%;padding:15px;border-radius:12px;background:#222;color:#fff;text-align:center;box-sizing:border-box;">
+<button onclick="intra()" style="width:100%;padding:15px;margin-top:10px;background:#000;color:#fff;border:2px solid #A855F7;border-radius:12px;font-weight:bold;">INTRĂ 💜</button>
+<div id="creator" style="display:none;margin-top:15px;">
+<input id="codNou" placeholder="Scrie codul tău" style="width:100%;padding:12px;border-radius:10px;background:#222;color:#fff;text-align:center;box-sizing:border-box;">
+<button onclick="salveaza()" style="width:100%;padding:12px;margin-top:10px;background:#A855F7;color:#fff;border:none;border-radius:10px;font-weight:bold;">SALVEAZĂ CODUL ✅</button>
+</div>
+</div>
+<script>
+let coduri={"FAIN-LIVE-1":"1000 Oameni"};
+function intra(){ if(document.getElementById('parola').value==="Fain38261"){ document.getElementById('creator').style.display="block"; } else { alert("Parolă greșită!"); } }
+function salveaza(){ let c=document.getElementById('codNou').value.toUpperCase(); coduri[c]="1000 Oameni"; alert("Cod salvat: "+c); }
+function foloseste(){ let c=document.getElementById('cod').value.toUpperCase(); document.getElementById('rez').innerHTML = coduri[c] ? "🎉 FELICITĂRI! Ai primit: "+coduri[c] : "❌ Cod greșit!"; }
+</script>
+</body></html>
