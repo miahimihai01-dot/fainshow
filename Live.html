@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAINSHOW LIVE</title>
+<style>
+body{margin:0;font-family:Arial;background:#1a0033;color:white;text-align:center}
+.header{background:#6a00ff;padding:15px;font-size:22px;font-weight:bold}
+.header span{color:#ffd700}
+.card{background:white;color:#222;margin:15px;border-radius:20px;padding:20px}
+button{background:#6a00ff;color:white;border:none;padding:15px;border-radius:15px;font-size:18px;width:100%;margin-top:10px}
+.gift{display:inline-block;background:#ffeef5;padding:15px;margin:8px;border-radius:15px;color:#222;width:120px}
+.gift b{font-size:25px}
+.livebox{background:black;color:white;padding:20px;border-radius:20px;margin:15px}
+</style>
+</head>
+<body>
+<div class="header">FAINSHOW <span>⭐ LIVE</span></div>
+<div class="livebox">
+<h2>🔴 LIVE pe FAINSHOW</h2>
+<p>🎥 Acum LIVE: Show de 1 Decembrie!</p>
+<p>👀 1.234 oameni se uita la FAINSHOW</p>
+<p>Balanta ta: <b><span id="balanta">500</span> FainCoin</b></p>
+</div>
+<div class="card">
+<h2>FAINSHOW ⭐ TRIMITE CADOU</h2>
+<p>Alege cadou in FAINSHOW:</p>
+<div class="gift" onclick="trimite('Inima',10)">❤️<br><b>Inima</b><br>10 FainCoin</div>
+<div class="gift" onclick="trimite('Trandafir',50)">🌹<br><b>Trandafir</b><br>50 FainCoin</div>
+<div class="gift" onclick="trimite('Cadou',100)">🎁<br><b>Cadou</b><br>100 FainCoin</div>
+<div class="gift" onclick="trimite('Coroana',500)">👑<br><b>Coroana</b><br>500 FainCoin</div>
+<p id="mesaj"></p>
+</div>
+<div class="card">
+<h2>FAINSHOW ⭐ ADMIN - 20%</h2>
+<p>Din cadourile FAINSHOW, tu iei 20%:</p>
+<h3>Tu ai castigat: <span id="adminBani">0 FainCoin</span></h3>
+<p>Creatorul primeste 80%</p>
+<button onclick="location.href='plata.html'">Cumpara FainCoin in FAINSHOW</button>
+<button onclick="location.href='plata.html'">Vezi Portofel FAINSHOW</button>
+</div>
+<div style="padding:15px">FAINSHOW ⭐ 1 DECEMBRIE - FAINSHOW IS COMING!</div>
+<script>
+let balanta=500;
+let admin=0;
+function trimite(nume,pret){
+if(balanta<pret){document.getElementById('mesaj').innerHTML="Nu ai destui FainCoin! Cumpara din FAINSHOW!";return;}
+balanta-=pret;
+let castig=pret*0.20;
+admin+=castig;
+document.getElementById('balanta').innerText=balanta;
+document.getElementById('adminBani').innerText=admin.toFixed(0)+" FainCoin";
+document.getElementById('mesaj').innerHTML="Ai trimis "+nume+" in FAINSHOW! Creatorul a primit cadoul!";
+}
+</script>
+</body>
+  </html>
