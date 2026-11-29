@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAINSHOW</title>
+<style>
+body{margin:0;font-family:Arial;background:#1a0033;color:white;text-align:center}
+.header{background:#6a00ff;padding:15px;font-size:22px;font-weight:bold}
+.header span{color:#ffd700}
+.card{background:white;color:#222;margin:15px;border-radius:20px;padding:20px}
+button{background:#6a00ff;color:white;border:none;padding:15px 25px;border-radius:15px;font-size:18px;width:100%;margin-top:10px}
+button.gold{background:#ffd700;color:black}
+input{width:90%;padding:12px;margin:10px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+.splash{padding:30px 15px}
+.splash h1{font-size:40px}
+.splash h1 span{color:#ffd700}
+.ok{color:green;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="header">FAINSHOW <span>⭐</span></div>
+<div class="splash"><h1>FAIN<span>SHOW</span> ⭐</h1><p>DECEMBER 1 - FAINSHOW IS COMING!</p><button onclick="show('plata')">INCEPE FAINSHOW</button></div>
+<div id="plata" class="card"><h2>FAINSHOW ⭐ PLATA</h2><p>Cumpara FainCoin in FAINSHOW</p><h3>500 FainCoin = 22 RON</h3><select id="metoda" style="width:90%;padding:12px;border-radius:10px"><option>Card Visa / Mastercard</option><option>Google Pay</option><option>Apple Pay</option><option>PayPal</option><option>Netopia</option></select><button onclick="plateste()">PLATESTE IN FAINSHOW</button><p id="mesaj"></p><button class="gold" onclick="show('istoric')">Vezi ISTORIC FAINSHOW</button><button onclick="show('admin')">Portofel ADMIN FAINSHOW</button></div>
+<div id="istoric" class="card" style="display:none"><h2>FAINSHOW ⭐ ISTORIC</h2><p>FAINSHOW - Ai cumparat 500 FainCoin - <span class="ok">Reusit ✅</span></p><p>In banca ta apare: <b>FAINSHOW - 22 RON</b></p><button onclick="show('plata')">Inapoi la PLATA FAINSHOW</button></div>
+<div id="admin" class="card" style="display:none"><h2>FAINSHOW ⭐ ADMIN</h2><p>Portofel FAINSHOW</p><h3>20% din FAINSHOW = <span id="bani">0 RON</span></h3><p>80% -> Creatori<br>20% -> Tu</p><input id="iban" placeholder="IBAN-ul tau - DOAR AICI, PRIVAT"><button onclick="retrage()">RETRAGE DIN FAINSHOW PE IBAN</button><p id="mesajAdmin"></p><button onclick="show('plata')">Inapoi la FAINSHOW</button></div>
+<div style="padding:15px">FAINSHOW ⭐ 1 DECEMBRIE - FAINSHOW IS COMING!</div>
+<script>
+let totalAdmin=0;
+function show(id){document.getElementById('plata').style.display='none';document.getElementById('istoric').style.display='none';document.getElementById('admin').style.display='none';document.getElementById(id).style.display='block';window.scrollTo(0,0);}
+function plateste(){document.getElementById('mesaj').innerHTML="Se verifica plata FAINSHOW...";setTimeout(()=>{document.getElementById('mesaj').innerHTML="✅ Plata reusita in FAINSHOW! Ai primit 500 FainCoin!";totalAdmin+=4.40;document.getElementById('bani').innerText=totalAdmin.toFixed(2)+" RON";},1500);}
+function retrage(){let iban=document.getElementById('iban').value;if(iban.length<10){document.getElementById('mesajAdmin').innerHTML="Pune IBAN-ul complet!";return;}document.getElementById('mesajAdmin').innerHTML="✅ Se trimit "+totalAdmin.toFixed(2)+" RON din FAINSHOW pe IBAN!";totalAdmin=0;document.getElementById('bani').innerText="0 RON";}
+</script>
+</body>
+                                                                                                                                                     </html>
