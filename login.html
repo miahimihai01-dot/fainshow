@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGIN BOSS - FainShow</title></head>
+<body style="margin:0;background:#1a0a2e;color:#fff;font-family:sans-serif;">
+<div style="max-width:350px;margin:auto;padding:20px;text-align:center;margin-top:60px;">
+
+<h1>👑 FainShow</h1>
+<p>Doar pentru BOSS!</p>
+
+<div style="background:#2d1b4e;padding:20px;border-radius:20px;">
+<p style="text-align:left;margin:0;">Email:</p>
+<input id="email" type="email" placeholder="jooc4745@gmail.com" style="width:100%;padding:12px;border-radius:12px;border:none;margin:8px 0;box-sizing:border-box;">
+
+<p style="text-align:left;margin:0;">Parola:</p>
+<input id="pass" type="password" placeholder="••••••" style="width:100%;padding:12px;border-radius:12px;border:none;margin:8px 0;box-sizing:border-box;">
+
+<button onclick="login()" style="width:100%;padding:14px;background:#FFD700;color:#000;border:none;border-radius:12px;font-weight:bold;margin-top:10px;">INTRĂ 🚀</button>
+<p id="eroare" style="color:#FF6B6B;display:none;">❌ Email sau parolă greșită!</p>
+</div>
+</div>
+
+<script>
+function login(){
+  let e = document.getElementById('email').value.trim().toLowerCase();
+  let p = document.getElementById('pass').value;
+
+  // DATELE TALE DE BOSS 👇
+  let emailCorect = "jooc4745@gmail.com";
+  let parolaCorecta = "fain9836s";
+
+  if(e === emailCorect && p === parolaCorecta){
+    localStorage.setItem("logat_fainshow", "da");
+    alert("Bine ai venit, BOSS! 👑");
+    window.location.href = "admin-dashboard.html";
+  } else {
+    document.getElementById('eroare').style.display = "block";
+  }
+}
+</script>
+</body></html>
