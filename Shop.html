@@ -1,0 +1,86 @@
+<!-- FAINSHOW SHOP - PE REGIUNI -->
+<div style="background:#000; color:#fff; padding:20px; border-radius:20px; font-family:sans-serif; max-width:420px; margin:auto;">
+<h2 style="color:#A855F7; text-align:center;">Magazin FAINSHOW 💜</h2>
+
+<!-- PRODUSE -->
+<h3>❤️ Inimi</h3>
+<button onclick="cumpara('INIMI-100', 9.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">❤️ 100 Inimi - 9.99 lei</button>
+<button onclick="cumpara('INIMI-1000', 49.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">❤️ 1000 Inimi - 49.99 lei</button>
+
+<h3>👥 Oameni mai mulți</h3>
+<button onclick="cumpara('FOLLOWERS-1000', 19.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">👥 1000 Followers - 19.99 lei</button>
+<button onclick="cumpara('VIEWS-10000', 14.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">👀 10.000 Vizualizări - 14.99 lei</button>
+
+<h3>📣 Promovări / Reclame</h3>
+<button onclick="cumpara('PROMO-1ZI', 29.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">📣 Promovare 1 Zi - 29.99 lei</button>
+<button onclick="cumpara('PROMO-7ZILE', 99.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">📣 Promovare 7 Zile - 99.99 lei</button>
+
+<h3>🪙 FainCoin</h3>
+<button onclick="cumpara('FAINCOIN-100', 9.99)" style="width:100%; padding:12px; margin:5px 0; background:#A855F7; color:#fff; border:none; border-radius:12px; font-weight:bold;">🪙 100 FainCoin - 9.99 lei</button>
+<button onclick="cumpara('FAINCOIN-1000', 79.99)" style="width:100%; padding:12px; margin:5px 0; background:#A855F7; color:#fff; border:none; border-radius:12px; font-weight:bold;">🪙 1000 FainCoin - 79.99 lei</button>
+
+<h3>👗 Modă Digitală</h3>
+<button onclick="cumpara('OUTFIT-VIP', 39.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">👗 Outfit Digital VIP - 39.99 lei</button>
+<button onclick="cumpara('FILTRU-EXCLUSIV', 19.99)" style="width:100%; padding:12px; margin:5px 0; background:#222; color:#fff; border:1px solid #A855F7; border-radius:12px;">✨ Filtru Exclusiv - 19.99 lei</button>
+
+<!-- PLATA PE REGIUNI -->
+<div id="plata" style="margin-top:20px; display:none;">
+<h3 style="color:#A855F7;">Plătește - <span id="tara">România</span></h3>
+<div id="metode"></div>
+</div>
+</div>
+
+<script>
+let produsAles = "";
+let pretAles = 0;
+
+function cumpara(produs, pret){
+  produsAles = produs;
+  pretAles = pret;
+  document.getElementById('plata').style.display = 'block';
+  arataPlataPeRegiune();
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function arataPlataPeRegiune(){
+  // Detectam tara - deocamdata manual, dupa o legam la GPS / IP
+  let tara = localStorage.getItem('fainshow_tara') || 'RO';
+  let metode = [];
+
+  if(tara === 'RO' || tara === 'EU'){
+    document.getElementById('tara').innerText = 'România / Europa';
+    metode = ['💳 Card', '⚡ Revolut Pay', 'G Pay - Google Pay', ' Apple Pay', 'Klarna', '🅿️ PayPal', '📱 SMS'];
+  }
+  if(tara === 'US'){
+    document.getElementById('tara').innerText = 'SUA';
+    metode = ['💳 Card', 'G Pay - Google Pay', ' Apple Pay', '🅿️ PayPal', '💵 Cash App', 'Venmo'];
+  }
+  if(tara === 'BR'){
+    document.getElementById('tara').innerText = 'Brazilia';
+    metode = ['🇧🇷 PIX', '💳 Card', '🅿️ PayPal'];
+  }
+  if(tara === 'IN'){
+    document.getElementById('tara').innerText = 'India';
+    metode = ['🇮🇳 UPI', '💳 Card', '🅿️ PayPal'];
+  }
+  if(tara === 'CN'){
+    document.getElementById('tara').innerText = 'China';
+    metode = ['🇨🇳 Alipay', '🇨🇳 WeChat Pay', '💳 Card'];
+  }
+  if(tara === 'AF'){
+    document.getElementById('tara').innerText = 'Africa';
+    metode = ['🇰🇪 M-Pesa', '💳 Card', '🅿️ PayPal'];
+  }
+
+  let html = "";
+  metode.forEach(m => {
+    html += `<button onclick="plateste('${m}')" style="width:100%; padding:13px; margin:5px 0; background:#A855F7; color:#fff; border:none; border-radius:12px; font-weight:bold;">${m} - ${pretAles} lei - ${produsAles}</button>`;
+  });
+  html += `<button onclick="plateste('CRYPTO')" style="width:100%; padding:13px; margin:5px 0; background:#F7931A; color:#000; border:none; border-radius:12px; font-weight:bold;">₿ Crypto - Toată lumea</button>`;
+  document.getElementById('metode').innerHTML = html;
+}
+
+function plateste(metoda){
+  alert("Cumparare: " + produsAles + " cu " + metoda + " - " + pretAles + " lei - FAINSHOW 💜");
+}
+  </script>
